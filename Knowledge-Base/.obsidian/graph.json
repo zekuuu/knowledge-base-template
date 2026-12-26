@@ -1,0 +1,41 @@
+{
+  "showOrphans": true,
+  "hideUnresolved": false,
+  "colorGroups": [
+    {
+      "query": "path:00-Project-Core",
+      "color": {
+        "a": 1,
+        "rgb": 3108827
+      }
+    },
+    {
+      "query": "path:06-Decisions",
+      "color": {
+        "a": 1,
+        "rgb": 14256671
+      }
+    },
+    {
+      "query": "path:08-Logs",
+      "color": {
+        "a": 1,
+        "rgb": 9080728
+      }
+    },
+    {
+      "query": "path:07-AI-Agents",
+      "color": {
+        "a": 1,
+        "rgb": 8018896
+      }
+    },
+    {
+      "query": "path:09-References",
+      "color": {
+        "a": 1,
+        "rgb": 2792847
+      }
+    }
+  ]
+}
