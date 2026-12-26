@@ -1,0 +1,28 @@
+# Knowledge base: personal Obsidian layout
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+credentials.json
+service-account*.json
+token.json
+
+# Personal agent settings and scratch work
+.claude/settings.local.json
+.scratch/
+.playwright-mcp/
+
+# Database dumps, exports and system files
+*.dump
+*.sql.gz
+.DS_Store
+Thumbs.db
