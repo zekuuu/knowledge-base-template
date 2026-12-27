@@ -14,7 +14,7 @@ and writes down what it did after. You can read it all too, in Obsidian or on Gi
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-[**Use this template**](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu) · [Quick start](#quick-start) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
+[**Quick start: one prompt**](#quick-start) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -56,31 +56,39 @@ You are not bad at prompting. The reasons were never written down where the next
 
 ## Quick start
 
-**You need** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an AI agent such as Claude Code. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
-
-### A new project
-
-1. **[Create a repository from this template](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu).** Choose **Private**, because the logs quote your prompts word for word. In a terminal:
-
-   ```sh
-   gh repo create my-project --template zekuuu/knowledge-base-template --private --clone
-   ```
-
-2. Open the project in your agent and say this, with whatever you have:
-
-   ```text
-   Read SETUP.md and do it from start to end.
-   My project: (one sentence, a description, notes, or attach a file)
-   ```
-
-### A project you already have
-
-Open it in your agent and say:
+Open your project in your AI agent, new or existing, and paste this:
 
 ```text
-Add the knowledge base from https://github.com/zekuuu/knowledge-base-template to this project.
-Read its SETUP.md and follow it from start to end. Do not overwrite my files.
+Set up https://github.com/zekuuu/knowledge-base-template in this folder.
+Clone it for me, follow its SETUP.md to the end, and don't overwrite my files.
+My project:
 ```
+
+After "My project:", say what it is. One sentence is enough, and notes or a file work too. If the project already has files, you can leave it empty and your agent reads them.
+
+There is nothing to download first. An empty folder is fine for a new project.
+
+**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
+
+**Keep the repository private,** because the logs quote your prompts word for word.
+
+<details>
+<summary><b>I'd rather start from a new GitHub repository</b></summary>
+
+[Create a repository from this template](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu) and choose **Private**, or use a terminal:
+
+```sh
+gh repo create my-project --template zekuuu/knowledge-base-template --private --clone
+```
+
+Then open it in your agent and say:
+
+```text
+Read SETUP.md and do it from start to end.
+My project:
+```
+
+</details>
 
 ### What happens next
 
