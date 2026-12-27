@@ -2,9 +2,11 @@
 
 Complete instructions for turning this template into the knowledge base of one project. **This file is disposable:** the last step deletes it.
 
-**The quick way:** open the project in your AI agent and say this, with whatever you have about the project:
+**The quick way:** open the project in your AI agent and say this:
 
-> Read SETUP.md and do it from start to end. My project: (one sentence, a long description, pasted notes, or attach a file)
+> Read SETUP.md and do it from start to end.
+
+It asks what the project is. You can also say it right away: one sentence, a long description, pasted notes or a file.
 
 If these files are not in your project yet, use the prompt under "Quick start" in the template's README. Your agent then gets them itself.
 
@@ -80,7 +82,7 @@ Copy everything except `.git/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `temp
 
 You cannot recommend anything before you know what the project is. Take the first of these that applies:
 
-1. **The owner already described it** in the first message, or attached something: do not ask again. Go to step 3. If the part after "My project:" is empty or still holds the example text, it was not described.
+1. **The owner already described it** in the first message, or attached something: do not ask again. Go to step 3.
 2. **The project has files:** read them and write the description yourself, in three or four sentences. The owner confirms it in step 3.
 3. **Otherwise ask one open question**, and nothing else:
 
