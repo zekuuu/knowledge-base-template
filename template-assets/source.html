@@ -1,0 +1,122 @@
+<!doctype html>
+<!--
+  Source of the pictures in README.md. Setup deletes this folder from a project.
+  Open in a browser with ?view=compare, check or social. Add &theme=dark or &narrow=1 for the other versions.
+  Take the picture of the #shot element at double size.
+-->
+<html lang="en">
+<meta charset="utf-8">
+<title>README pictures</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<style>
+  :root { --page: #fff; --panel: #fff; --line: #d5dbe1; --text: #1b232c; --soft: #59636e; --you: #eef1f4; --good: #0b6b63; --good-bg: #e4f3f1; --bad: #a83a28; --bad-bg: #fbece8; }
+  [data-theme=dark] { --page: #0d1117; --panel: #131a22; --line: #313b47; --text: #e8edf2; --soft: #9ba7b4; --you: #212a35; --good: #5fd0c2; --good-bg: #12312f; --bad: #ff9b87; --bad-bg: #3a1f1b; }
+  * { box-sizing: border-box; margin: 0; }
+  body { background: var(--page); color: var(--text); font: 400 19px/1.45 'IBM Plex Sans', sans-serif; }
+  #shot { width: 1200px; background: var(--page); }
+  section[data-view] { display: none; }
+  code, .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  .compare { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px; padding: 4px; }
+  .narrow .compare { grid-template-columns: 1fr; }
+  .narrow#shot { width: 620px; }
+  .narrow { font-size: 23px; }
+  .panel { border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
+  .panel h2 { font-size: 1.1em; font-weight: 600; padding: 16px 22px; border-bottom: 1.5px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+  .panel h2 span { font-weight: 400; color: var(--soft); }
+  .talk { padding: 22px; display: grid; gap: 14px; flex: 1; align-content: start; }
+  .you { justify-self: end; max-width: 84%; background: var(--you); border-radius: 12px 12px 3px 12px; padding: 10px 16px; }
+  .agent { max-width: 94%; }
+  .agent ol { padding-left: 1.4em; margin-top: 4px; }
+  .read { display: grid; gap: 6px; font-size: .84em; color: var(--good); }
+  .read div::before { content: 'Read  '; color: var(--soft); white-space: pre; }
+  .result { padding: 15px 22px; font-weight: 600; }
+  .bad .result { background: var(--bad-bg); color: var(--bad); }
+  .good .result { background: var(--good-bg); color: var(--good); }
+
+  .terminal { display: block !important; background: #10161d; color: #d7dee6; padding: 26px 30px; font: 400 18px/1.62 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .terminal .p { color: #7fcfae; } .terminal .f { color: #ff9b87; font-weight: 600; } .terminal .n { color: #8fb8e8; } .terminal .d { color: #97a3b0; }
+
+  .social { display: grid !important; width: 1280px; height: 640px; padding: 72px 80px; background: #0d1117; color: #e8edf2; grid-template-rows: auto 1fr auto; }
+  .social h1 { font-size: 78px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; max-width: 1040px; }
+  .social p { font-size: 31px; color: #a9b5c1; max-width: 960px; align-self: center; line-height: 1.4; }
+  .social footer { display: flex; justify-content: space-between; align-items: baseline; font-size: 26px; border-top: 1.5px solid #313b47; padding-top: 28px; }
+  .social footer b { color: #5fd0c2; font-weight: 600; } .social footer span { color: #a9b5c1; }
+</style>
+<div id="shot">
+  <section data-view="compare">
+    <div class="panel bad">
+      <h2>Without it <span>Tuesday, new session</span></h2>
+      <div class="talk">
+        <div class="you">Add a settings page.</div>
+        <div class="agent">Done! I also added a dark mode switch and moved everything to a new state library.</div>
+        <div class="you">We dropped dark mode last week. And who asked for a new library?</div>
+        <div class="agent">You're right, sorry. Let me undo that.</div>
+        <div class="you">I said this yesterday...</div>
+      </div>
+      <div class="result">Nothing was written down. Wednesday starts the same way.</div>
+    </div>
+    <div class="panel good">
+      <h2>With it <span>Tuesday, new session</span></h2>
+      <div class="talk">
+        <div class="you">Add a settings page.</div>
+        <div class="read mono"><div>ADR-004 No dark mode</div><div>Owner preferences</div><div>Changelog, latest rows</div></div>
+        <div class="agent">One question first. Where are settings saved?
+          <ol><li>With the account (recommended)</li><li>On the device only</li></ol></div>
+        <div class="you">1</div>
+        <div class="agent">Done. The checks pass, and the change is logged.</div>
+      </div>
+      <div class="result">Wednesday's session can read all of this.</div>
+    </div>
+  </section>
+  <section data-view="check"></section>
+  <section data-view="social">
+    <h1>You explained it yesterday. Your AI agent forgot it today.</h1>
+    <p>A template that gives your repo a memory: the rules, decisions and history your agent reads before it works.</p>
+    <footer><b>Knowledge Base Template</b><span>Claude Code · Codex · Cursor · Obsidian</span></footer>
+  </section>
+</div>
+<script>
+  // Real output of "kb check" in a project with three faults: work without a log, a wrong weekday and a broken link.
+  const output = `PASS  AGENTS.md and CLAUDE.md match
+PASS  session logs are complete (1)
+FAIL  uncommitted work has a session log
+      3 changed file(s), no new log. Run "kb log short-topic".
+PASS  old session logs are unchanged
+PASS  every change is in a changelog
+FAIL  changelog rows are complete
+      "| Monday, December 22, 2026 — 10:00 PHT | Added settings | [session](A" says Monday, but that date is a Tuesday
+PASS  issue counts are current
+PASS  resolved issues are in the archive
+PASS  decisions are complete (0)
+PASS  every decision is in the summary
+PASS  counted facts are current
+PASS  every skill is listed
+FAIL  links work (62 pages)
+      My-App-Knowledge-Base/00-Project-Core/Scope.md:19: missing Budget.md
+PASS  nothing retired is described as current
+PASS  setup is finished
+PASS  no setup markers are left
+PASS  no secret files are tracked by Git
+NOTE  25 page(s) are not filled in yet.
+
+3 check(s) failed.`
+  const q = new URLSearchParams(location.search)
+  const view = q.get('view') ?? 'compare'
+  const shot = document.getElementById('shot')
+  document.documentElement.dataset.theme = q.get('theme') ?? 'light'
+  if (q.has('narrow')) shot.classList.add('narrow')
+  if (view === 'check') shot.style.width = '940px'
+  if (view === 'social') shot.style.width = '1280px'
+  const section = document.querySelector(`[data-view=${view}]`)
+  section.classList.add(view === 'check' ? 'terminal' : view)
+  if (view === 'check') {
+    const kind = { PASS: 'p', FAIL: 'f', NOTE: 'n' }
+    for (const line of ['$ kb check', ...output.split('\n')]) {
+      const [, word, rest] = line.match(/^(PASS|FAIL|NOTE)?(.*)$/)
+      if (word) section.append(Object.assign(document.createElement('span'), { className: kind[word], textContent: word }))
+      section.append(Object.assign(document.createElement('span'), { className: word || /failed|^\$/.test(line) ? '' : 'd', textContent: `${rest}\n` }))
+    }
+  }
+</script>
+</html>

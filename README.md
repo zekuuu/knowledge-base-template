@@ -1,38 +1,168 @@
+<div align="center">
+
 # Knowledge Base Template
 
-A ready-made project knowledge base for Obsidian and AI agents. Start a project from it, let your agent do the setup, and never explain the same rules again.
+### You explained it yesterday. Your AI agent forgot it today.
 
-## Start a project
+So you explain it again. And it undoes the thing you already decided. Again.<br>
+This template gives your repo a memory: your agent reads what was decided before it works,<br>
+and writes down what it did after. You can read it all too, in Obsidian or on GitHub.
 
-**A new project**
+[![Release](https://img.shields.io/github/v/release/zekuuu/knowledge-base-template?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/knowledge-base-template/releases)
+[![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
+[![Node.js 20 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
+[![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-1. Click **Use this template**, then **Create a new repository**.
-2. Clone the new repository and open it in your AI agent.
-3. Say:
+[**Use this template**](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu) · [Quick start](#quick-start) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
-   > Read SETUP.md and do it from start to end. My project: (one sentence, a long description, pasted notes, or attach a file)
+</div>
 
-**A project you already have:** open it in your agent and say:
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="template-assets/compare-dark-narrow.png">
+  <source media="(max-width: 640px)" srcset="template-assets/compare-light-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="template-assets/compare-dark.png">
+  <img alt="An invented example with the same request in two sessions. Without the template, the agent adds dark mode that was dropped last week and a library nobody asked for, and nothing is written down. With it, the agent reads the decision against dark mode first, asks one question, does the work and logs it." src="template-assets/compare-light.png">
+</picture>
 
-> Add the knowledge base from (this repository's address) to this project. Read its SETUP.md and follow it from start to end. Do not overwrite my files.
+## Sound familiar?
 
-Setup takes one message and a few taps. The agent reads what you gave it and recommends the folders that fit. It fills in pages only from a complete source, such as a brief, a specification or existing code. From a short idea it writes nothing: the pages stay marked `To fill` until you have more. Then give your agent the document and say "fill in the pages from this".
+- You start every session by explaining the same project.
+- It says "You're absolutely right!", fixes it, and does the same thing again tomorrow.
+- It removed the odd-looking line you kept on purpose. The reason was in a chat you closed.
+- You asked for one change. It made eleven, and told you about three.
+- Your best decisions are buried in old chats that nobody will ever read again.
+- You come back after a month, and you can't remember why you built it that way either.
 
-`SETUP.md` holds the complete instructions and deletes itself at the end. You can also follow it by hand. The `kb` tool needs [Node.js](https://nodejs.org) 20 or newer and installs nothing.
+You are not bad at prompting. The reasons were never written down where the next session could find them. This template gives them a place in your repo, and makes writing them down part of the work.
 
-## What a project gets
+## What changes
+
+| Without it | With it |
+|---|---|
+| A new session starts without yesterday's conversation | The agent reads your rules, decisions and recent changes first |
+| It guesses, and you find out later | It asks first, with options and a recommendation. What nobody knows stays marked as unknown |
+| An old decision gets undone by accident | Decisions have a record with the reason, and the agent checks it before it touches anything |
+| "Why did we do it this way?" | The agent logs every change, with your request in your own words |
+| "I already told you, no dark mode" | Say a preference once. It is written down and applies from then on |
+| The docs were true in March | `kb check` finds missing logs, made-up times, broken links and wrong counts |
+
+### Who it is for
+
+- **Solo developers** with several projects, who come back to one after a month and need to know where it stood.
+- **Freelancers and small teams**, where the next person, or the next agent, has to pick up without a call.
+- **Students** with a thesis or capstone, who have to explain every decision to a panel.
+- **Anyone who runs work with AI agents**, also when it is not code: a shop, a service, research, content.
+
+## Quick start
+
+**You need** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an AI agent such as Claude Code. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
+
+### A new project
+
+1. **[Create a repository from this template](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu).** Choose **Private**, because the logs quote your prompts word for word. In a terminal:
+
+   ```sh
+   gh repo create my-project --template zekuuu/knowledge-base-template --private --clone
+   ```
+
+2. Open the project in your agent and say this, with whatever you have:
+
+   ```text
+   Read SETUP.md and do it from start to end.
+   My project: (one sentence, a description, notes, or attach a file)
+   ```
+
+### A project you already have
+
+Open it in your agent and say:
+
+```text
+Add the knowledge base from https://github.com/zekuuu/knowledge-base-template to this project.
+Read its SETUP.md and follow it from start to end. Do not overwrite my files.
+```
+
+### What happens next
+
+Setup takes one message and a few taps.
+
+```mermaid
+flowchart TD
+    A([You describe the project]) --> B[You confirm once:<br>project, folders, settings]
+    B --> C{Full document<br>or existing code?}
+    C -- yes --> D[Fills in the pages<br>it covers]
+    C -- only an idea --> E[Leaves the pages empty,<br>invents nothing]
+    D --> F([Setup is logged and checked,<br>and SETUP.md deletes itself])
+    E --> F
+```
+
+You can fill in the empty pages later. Give your agent the document and say "fill in the pages from this".
+
+## How it works
+
+One session leaves behind what the next one needs:
+
+```mermaid
+sequenceDiagram
+    actor You
+    participant A as Monday's agent
+    participant K as Knowledge base
+    participant B as Tuesday's agent
+    You->>A: "Drop dark mode"
+    A->>K: Decision, log and changelog row
+    Note over A: Session ends, and the agent forgets
+    You->>B: "Add a settings page"
+    B->>K: Reads rules, decisions and recent changes
+    B->>You: Asks one question, with a recommendation
+    You->>B: Answers
+    B->>K: Logs what it did and why
+```
+
+Every request that changes something goes through the same steps:
+
+```mermaid
+flowchart LR
+    A[Read the rules,<br>decisions, logs] --> B[Ask what<br>is unclear]
+    B --> C[Do the work]
+    C --> D[Update pages,<br>write the log]
+    D --> E[Run<br>kb check]
+    E -. next request .-> A
+```
+
+<details>
+<summary><b>What a log looks like</b></summary>
+
+An invented example. The real ones are written by your agent, one for each request that changed something.
+
+```text
+Date/Day/Time: Tuesday, December 22, 2026 — 14:32 PHT
+Agent: Claude Code
+Task: Add a settings page
+Status: Completed
+Branch and commit: main, not committed
+Prompt/Request: "Add a settings page." Asked where settings are saved. Answer: "1" (with the account)
+Files Modified: src/settings.js, 03-Design/Screen-Inventory.md
+Changes Made: Settings page with name, language and notifications. No dark mode switch (ADR-004)
+Reason: People could not change their language
+Testing Performed: npm test, 48 passed, 0 failed. kb check passed
+Known Issues: None
+Next Steps: None
+```
+
+</details>
+
+## What you get
 
 | Part | What it does |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md` | The rules for every agent: what to read first, when to ask, how to work safely, and what to record |
-| `<Project>-Knowledge-Base/` | The Obsidian vault: project pages, decisions, preferences, logs, issues, references |
-| `.claude/skills/` | Six procedures: fill in pages, record a decision, sync the docs, audit the issues, sort feedback, hand off work |
-| `.claude/settings.json` | Stops Claude Code from reading common secret files, and sends Claude Code back once if it changed something without logging it |
-| `kb` tool | Real timestamps, new logs and decisions, indexes, counts, and `kb check` |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | The rules for every agent: what to read first, when to ask, how to work safely, and what to record |
+| [`Knowledge-Base/`](Knowledge-Base/README.md) | The Obsidian vault: project pages, decisions, preferences, logs, issues, references. Setup renames it to `<Project>-Knowledge-Base/` |
+| [`optional-folders/`](optional-folders) | 16 more folders. Setup adds the ones you choose and deletes the rest |
+| [`.claude/skills/`](.claude/skills) | Six procedures: fill in pages, record a decision, sync the docs, audit the issues, sort feedback, hand off work |
+| [`.claude/settings.json`](.claude/settings.json) | Stops Claude Code from reading common secret files, and sends it back once if it changed something without logging it |
+| [`kb`](#the-kb-tool) | Real timestamps, new logs and decisions, indexes, counts and checks |
 
-## The folders
-
-`Knowledge-Base/` starts with the 10 required folders. Another 16 wait in `optional-folders/`. During setup your agent recommends the ones that fit your project. You accept them in one tap, or tick your own. Setup numbers the chosen ones from 10, and the rest are deleted.
+### Folders
 
 | | Folders |
 |---|---|
@@ -41,26 +171,151 @@ Setup takes one message and a few taps. The agent reads what you gave it and rec
 | **Optional: business** | Brand, Products and Pricing, Clients, Operations, Marketing, Legal and Compliance, Finance |
 | **Optional: knowledge** | Project Documents, Planning, Research, Meetings, Content, User Guides and Support, Data and Analytics |
 
-## The main ideas
+<details>
+<summary><b>A project after setup</b></summary>
 
-- **Every change is logged**, however small, with the request that led to it in the requester's own words.
-- **Agents always ask and never guess.** Unknowns stay marked as unknown.
-- **Decisions come before building**, keep their history, and are never quietly contradicted.
-- **Preferences are remembered.** Something the owner says once is written down and applies to all later work.
-- **One place for each fact.** Other pages link to it.
-- **A command checks it.** `kb check` finds missing logs, invented times, broken links, wrong counts and pages that describe removed things.
+```text
+my-project/
+├── AGENTS.md                      Rules for every agent
+├── CLAUDE.md                      The same rules, for Claude Code
+├── README.md                      Your project's own README
+├── .claude/
+│   ├── settings.json              Closed secret files, logging reminder
+│   └── skills/                    Six procedures
+└── My-Project-Knowledge-Base/     Open this folder in Obsidian
+    ├── 00-Project-Core/           Overview, scope, facts, people
+    ├── 01-Requirements/
+    ├── 02-Architecture/
+    ├── 03-Design/
+    ├── 04-Development/
+    ├── 05-Testing/
+    ├── 06-Decisions/              One record for each decision
+    ├── 07-AI-Agents/              Preferences, templates, the kb tool
+    ├── 08-Logs/                   Session logs, changelog, issues
+    ├── 09-References/
+    └── 10-Planning/               The optional folders you chose, from 10
+```
 
-## Make it yours
+</details>
 
-To change the template itself, tell your agent so: "This is the template. Do not set it up."
+### Which agents it works with
 
-- **Defaults** are Philippine time, in `Knowledge-Base/07-AI-Agents/kb.config.json`, and no Microsoft Edge, in `Owner-Preferences.md`. Setup asks about both.
-- Keep the template free of any one project's names and rules.
-- `{{PROJECT_NAME}}`, `{{OWNER}}` and `{{NOW}}` are filled in by setup. When a folder is not added, setup removes every table row that links to it, so link to optional folders from tables only, through `optional-folders/`. Setup corrects those links.
-- After editing `AGENTS.md`, run `node Knowledge-Base/07-AI-Agents/tools/kb.mjs sync-agents`.
+| Agent | Rules | Skills | Logging reminder |
+|---|---|---|---|
+| Claude Code | `CLAUDE.md`, loaded by itself | Loaded by itself | Yes |
+| Agents that read [`AGENTS.md`](https://agents.md), such as Codex, Cursor and GitHub Copilot | `AGENTS.md`, loaded by itself | Opened when the rules point to them | No |
+| Any other agent or chat | Ask it to read `AGENTS.md` first | Opened when the rules point to them | No |
 
-Projects made from the template do not change when it does.
+## The kb tool
+
+One file, no packages to install. After setup, run it from the root of your project:
+
+```sh
+node My-Project-Knowledge-Base/07-AI-Agents/tools/kb.mjs check
+```
+
+`kb` below is short for `node` and that path.
+
+| Command | Use |
+|---|---|
+| `kb now` | The real date and time, for logs |
+| `kb log short-topic` | A new session log |
+| `kb adr Short title` | A new decision record |
+| `kb refresh` | Rebuild the decision index, facts and issue counts |
+| `kb check` | Check everything. It changes nothing |
+| `kb version` | The template version this project came from |
+
+`kb help` lists the rest. Your agent runs these for you. This is what it looks like when three things are wrong:
+
+<img alt="Real output of kb check. Fourteen checks pass and three fail: changed files without a session log, a changelog row that says Monday on a date that is a Tuesday, and a link to a page that does not exist." src="template-assets/kb-check.png" width="820">
+
+## Versions and updates
+
+The template follows [Semantic Versioning](https://semver.org), and [CHANGELOG.md](CHANGELOG.md) lists what changed.
+
+| Number | Goes up when |
+|---|---|
+| **Major** (1.x to 2.0) | A project that updates has to change something by hand, such as a renamed folder or command |
+| **Minor** (1.0 to 1.1) | Something was added, and projects keep working as they are |
+| **Patch** (1.0.0 to 1.0.1) | Something was fixed or reworded |
+
+Before 1.0, a minor version may also need changes by hand. The changelog says so.
+
+**A project does not change when the template does.** To bring in a newer version, say this to your agent in that project:
+
+```text
+Update this knowledge base from its template. Follow "Updating from the template"
+in the 07-AI-Agents README, and keep my pages, logs and rules.
+```
+
+## Questions
+
+<details>
+<summary><b>I already have a CLAUDE.md. Why would I need this?</b></summary>
+
+One file holds rules well. It does not hold what you decided in October, why, what changed since, or what is still open. This adds those, with a place for each and a command that checks them. Your own rules are merged in, not replaced.
+
+</details>
+
+<details>
+<summary><b>Is it too much for a small project?</b></summary>
+
+For a weekend script, yes. For anything you will come back to, start with the required folders only. Pages stay empty until there is something to write, and a one-line fix needs a short log, not a full process.
+
+</details>
+
+<details>
+<summary><b>Does it use more tokens?</b></summary>
+
+Some. The agent reads the rules and a few pages at the start of a session, and writes a log after each change. In return, you spend less on explaining things again and on undoing wrong guesses.
+
+</details>
+
+<details>
+<summary><b>Is it only for software?</b></summary>
+
+No. Setup recommends folders for school papers, client work, a product you sell, a service business, research and more. A required folder that a project does not use says so in its README.
+
+</details>
+
+<details>
+<summary><b>Can I change the time zone and other defaults?</b></summary>
+
+Yes. The defaults are Philippine time, no Microsoft Edge for testing, a private repository and all rights reserved. Setup shows them in one list, and you can change any of them.
+
+</details>
+
+<details>
+<summary><b>Does it work without Node.js?</b></summary>
+
+Yes, by hand. You lose the checks, counts and reminders. `SETUP.md` has a section for it.
+
+</details>
+
+<details>
+<summary><b>Does it send my data anywhere?</b></summary>
+
+No. The `kb` tool works on your files only and makes no network requests. What your AI agent sends is up to that agent.
+
+</details>
+
+## Change the template
+
+Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/knowledge-base-template/issues) or a pull request. When an agent helps you, tell it first: "This is the template. Do not set it up."
+
+- **Keep it general.** No names or rules of any one project.
+- **Edit `AGENTS.md`, then copy it:** `node Knowledge-Base/07-AI-Agents/tools/kb.mjs sync-agents` writes `CLAUDE.md`.
+- **Leave the markers.** Setup fills in `{{PROJECT_NAME}}`, `{{OWNER}}` and `{{NOW}}`.
+- **Link to optional folders from tables only**, through `optional-folders/`. Setup corrects those links, and removes the rows of folders that were not added.
+- **Defaults** are in `Knowledge-Base/07-AI-Agents/kb.config.json` and `Owner-Preferences.md`.
+- **Pictures** in this README come from `template-assets/source.html`. Setup deletes that folder from projects.
+- **For a release,** change `VERSION` in `kb.mjs`, add its entry to `CHANGELOG.md`, and tag the commit `vX.Y.Z`. In a copy of your own, change `TEMPLATE_URL` in `kb.mjs` too.
 
 ## License
 
 [MIT No Attribution](LICENSE). Use it for anything, public or private, with no credit needed. Setup deletes this license, and your project gets its own.
+
+<div align="center">
+<br>
+<sub>Made by <a href="https://zeankurt.vercel.app">Zean Kurt Balboa</a></sub>
+</div>

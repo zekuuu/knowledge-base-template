@@ -38,8 +38,8 @@ These hold for the agent from the first step.
 |---|---|---|
 | **A. New project** | It was made with "Use this template", and holds only these files | Go to step 2 |
 | **B. Existing project, template not added yet** | You were given the template's address | Do "Adding it to an existing project" below, then step 2 |
-| **C. Existing project, template files already copied in** | Both project files and `Knowledge-Base/` are here | Check with Git whether the copy replaced any file the project had, such as `README.md`, `LICENSE` or `.gitignore`, and ask in step 3 whether to restore it. Check the merge list below, then go to step 2 |
-| **D. This is the template itself** | The owner wants to improve the template, not start a project | Do not set it up. Do the work, and read "Make it yours" in `README.md` |
+| **C. Existing project, template files already copied in** | Both project files and `Knowledge-Base/` are here | Check with Git whether the copy replaced any file the project had, such as `README.md`, `CHANGELOG.md`, `LICENSE` or `.gitignore`, and ask in step 3 whether to restore it. Check the merge list below, then go to step 2 |
+| **D. This is the template itself** | The owner wants to improve the template, not start a project | Do not set it up. Do the work, and read "Change the template" in `README.md` |
 
 3. If there is no Git repository, add "Start a Git repository here, without a commit" to the settings in step 3. The logging check needs one.
 4. Run `node --version`. If Node.js is missing or older than 20, add to the settings in step 3: install it now (recommended), or go on with "Without Node.js" at the end.
@@ -48,7 +48,7 @@ These hold for the agent from the first step.
 
 1. **If the project already has a knowledge base folder, copy nothing yet.** Two of them would disagree. Ask the owner: keep the old one and stop here, or build the new one and move the old content into it in step 5. For the second, rename the old folder if it is called `Knowledge-Base` or has the name the new one will get.
 2. Download the template to a temporary folder **outside** the project.
-3. Copy everything except `.git/`, `.gitattributes`, `README.md` and `LICENSE`. **Copy only files that do not exist yet.**
+3. Copy everything except `.git/`, `.gitattributes`, `README.md`, `CHANGELOG.md`, `LICENSE` and `template-assets/`. **Copy only files that do not exist yet.**
 4. For each file that exists in both places, merge by hand. Keep every rule and setting the project already had. Collect the real conflicts, and ask about them together in step 3.
 
 | File | How to merge |
@@ -189,7 +189,7 @@ node Knowledge-Base/07-AI-Agents/tools/kb.mjs setup --name "My Project" --owner 
 | `--folder` | Only if the owner chose another name |
 | `--timezone`, `--tz-label` | Only if it is not Philippine time, such as `--timezone Europe/Paris`. Leave the label out where clocks change in summer |
 
-It renames the folder, fills in the names and dates, moves the chosen folders in and numbers them, deletes `optional-folders/` and the table rows that point to folders you did not add, replaces the template's README with a project README, and deletes the template's license. It runs once and refuses to run again.
+It renames the folder, fills in the names and dates, moves the chosen folders in and numbers them, deletes `optional-folders/` and the table rows that point to folders you did not add, replaces the template's README with a project README, and deletes the template's license, changelog and pictures. It runs once and refuses to run again.
 
 Then:
 
@@ -226,12 +226,12 @@ Only during setup, also:
 1. Run `kb refresh`, then `kb check`. At this point only "setup is finished" and the missing session log may fail. Fix anything else that setup caused. A fault the project already had, such as a broken link in an old page, is asked about in step 7.
 2. Read `AGENTS.md` once more as if you were new here. Does anything in it not fit this project? Bring it up in step 7 before you change a rule. After a change, run `kb sync-agents`.
 3. Open the vault folder in Obsidian ("Open folder as vault") and check that the pages and links open. If you cannot do this, ask the owner to do it in step 7.
-4. Search the project for `Knowledge Base Template` and for names or examples from other projects. Only this file and `tools/kb.mjs` may mention the template.
+4. Search the project for `Knowledge Base Template` and for names or examples from other projects. Only this file, `tools/kb.mjs` and `07-AI-Agents/README.md` may mention the template.
 
 ## 7. Finish
 
 1. **One last message.** Show in a few lines what was set up, which pages were filled in and from what, what is still `To fill`, and what you suggest doing first. Ask in one pop-up whether anything is wrong. Make the corrections.
-2. **Log the setup:** `kb log knowledge-base-setup`. Fill it in with the owner's request, their description of the project in full, and their answers, and add the row it prints to `08-Logs/Changelog.md`.
+2. **Log the setup:** `kb log knowledge-base-setup`. Fill it in with the owner's request, their description of the project in full, their answers and the template version from `kb version`, and add the row it prints to `08-Logs/Changelog.md`.
 3. **Run `kb finish`.** It deletes this file, and the "Setup check" line at the top of `AGENTS.md` and `CLAUDE.md`.
 4. Run `kb check` again. Every line must pass, apart from an old fault that the owner chose to leave. Log that one in `08-Logs/Issues-and-TODOs.md`.
 5. **Start a new session** before other work, so that the agent loads the finished rules and the logging reminder. In Claude Code, approve the project's hooks if it asks.
@@ -247,6 +247,6 @@ The knowledge base works without it, but you lose the checks, counts, reminders 
 1. Rename `Knowledge-Base/`, and replace `Knowledge-Base/` with the new name in `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json` and the vault's pages.
 2. Replace `{{PROJECT_NAME}}`, `{{OWNER}}` and `{{NOW}}` everywhere, using the real clock for the last one.
 3. Move the chosen folders from `optional-folders/` into the vault, number them from 10 in the order you chose, and correct the links to them. Delete the rest, and every table row that links to a folder you did not add.
-4. Delete the template's `LICENSE`, and replace `README.md` with `07-AI-Agents/Templates/Project-README.md`.
+4. Delete the template's `LICENSE`, `CHANGELOG.md` and `template-assets/`, and replace `README.md` with `07-AI-Agents/Templates/Project-README.md`.
 5. Set the time zone in `07-AI-Agents/kb.config.json`, if it is not Philippine time. Remove the `hooks` part of `.claude/settings.json`.
 6. At step 7, delete `SETUP.md` and the "Setup check" line at the top of `AGENTS.md` and `CLAUDE.md` yourself.
