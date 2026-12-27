@@ -12,7 +12,7 @@ First numbered version. The template was first published on December 26, 2026, w
 
 - The knowledge base: 10 required folders, and 16 optional ones that setup adds on request.
 - `AGENTS.md` and `CLAUDE.md`, the rules for every agent.
-- `SETUP.md`, which sets up a new or an existing project and then deletes itself.
+- `SETUP.md`, which sets up a new or an existing project and then deletes itself. One prompt from the README starts it, with nothing to download first.
 - Six skills for Claude Code, a reminder to log every change, and closed secret files.
 - The `kb` tool: real timestamps, session logs, decisions, counts and `kb check`.
 - `kb version`, which shows the template version a project came from.
