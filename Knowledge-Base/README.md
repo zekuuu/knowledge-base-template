@@ -52,7 +52,7 @@ The working memory of {{PROJECT_NAME}}: what it is, what it must do, how it is b
 | [`User-Guides-and-Support`](../optional-folders/User-Guides-and-Support/README.md) | User guide, common questions, handover |
 | [`Data-and-Analytics`](../optional-folders/Data-and-Analytics/README.md) | Measures and data sources |
 
-Folders keep their number, even when another one is removed. To add one later, ask the owner, copy it from `optional-folders/` in the template this knowledge base was made from, give it the next free number, put real values where it says `{{...}}`, add its row here, add rows to [Start Here](00-Project-Core/Start-Here.md) for what keeps it true, and log it.
+Folders keep their number, even when another one is removed. To add one later, ask the owner, copy it from `optional-folders/` in the template (`kb version` prints its address), give it the next free number, put real values where it says `{{...}}`, add its row here, add rows to [Start Here](00-Project-Core/Start-Here.md) for what keeps it true, and log it.
 
 ## How the parts fit
 
