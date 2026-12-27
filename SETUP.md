@@ -6,6 +6,8 @@ Complete instructions for turning this template into the knowledge base of one p
 
 > Read SETUP.md and do it from start to end. My project: (one sentence, a long description, pasted notes, or attach a file)
 
+If these files are not in your project yet, use the prompt under "Quick start" in the template's README. Your agent then gets them itself.
+
 It takes one message from you and a few taps. Anything you don't know yet can wait.
 
 **By hand:** follow the same steps yourself. Steps 4, 6 and 7 need [Node.js](https://nodejs.org) 20 or newer.
@@ -37,19 +39,31 @@ These hold for the agent from the first step.
 | Case | How to tell | Do |
 |---|---|---|
 | **A. New project** | It was made with "Use this template", and holds only these files | Go to step 2 |
-| **B. Existing project, template not added yet** | You were given the template's address | Do "Adding it to an existing project" below, then step 2 |
-| **C. Existing project, template files already copied in** | Both project files and `Knowledge-Base/` are here | Check with Git whether the copy replaced any file the project had, such as `README.md`, `CHANGELOG.md`, `LICENSE` or `.gitignore`, and ask in step 3 whether to restore it. Check the merge list below, then go to step 2 |
-| **D. This is the template itself** | The owner wants to improve the template, not start a project | Do not set it up. Do the work, and read "Change the template" in `README.md` |
+| **B. New project, template not added yet** | You were given the template's address, and the project folder is empty or holds only `.git/` | Do "Adding it to an empty folder" below, then step 2 |
+| **C. Existing project, template not added yet** | You were given the template's address, and the project has files | Do "Adding it to an existing project" below, then step 2 |
+| **D. Existing project, template files already copied in** | Both project files and `Knowledge-Base/` are here | Check with Git whether the copy replaced any file the project had, such as `README.md`, `CHANGELOG.md`, `LICENSE` or `.gitignore`, and ask in step 3 whether to restore it. Check the merge list below, then go to step 2 |
+| **E. This is the template itself** | The owner wants to improve the template, not start a project | Do not set it up. Do the work, and read "Change the template" in `README.md` |
 
 3. If there is no Git repository, add "Start a Git repository here, without a commit" to the settings in step 3. The logging check needs one.
 4. Run `node --version`. If Node.js is missing or older than 20, add to the settings in step 3: install it now (recommended), or go on with "Without Node.js" at the end.
 
+### Getting the template
+
+For cases B and C. The owner does not download anything.
+
+1. Download it to a new temporary folder **outside** the project: `git clone --depth 1 <the template's address> <temporary folder>`. If that fails, say why and stop. Do not write the template's files from memory.
+2. Copy its files as described below, **with the hidden ones**: `.claude/` and `.gitignore`. Many copy commands skip them.
+3. Delete the temporary folder, and go on with the `SETUP.md` that is now in the project.
+
+### Adding it to an empty folder
+
+Copy everything except `.git/`, `README.md`, `CHANGELOG.md`, `LICENSE` and `template-assets/`. Those belong to the template, and setup writes the project its own README.
+
 ### Adding it to an existing project
 
 1. **If the project already has a knowledge base folder, copy nothing yet.** Two of them would disagree. Ask the owner: keep the old one and stop here, or build the new one and move the old content into it in step 5. For the second, rename the old folder if it is called `Knowledge-Base` or has the name the new one will get.
-2. Download the template to a temporary folder **outside** the project.
-3. Copy everything except `.git/`, `.gitattributes`, `README.md`, `CHANGELOG.md`, `LICENSE` and `template-assets/`. **Copy only files that do not exist yet.**
-4. For each file that exists in both places, merge by hand. Keep every rule and setting the project already had. Collect the real conflicts, and ask about them together in step 3.
+2. Copy everything except `.git/`, `.gitattributes`, `README.md`, `CHANGELOG.md`, `LICENSE` and `template-assets/`. **Copy only files that do not exist yet.**
+3. For each file that exists in both places, merge by hand. Keep every rule and setting the project already had. Collect the real conflicts, and ask about them together in step 3.
 
 | File | How to merge |
 |---|---|
@@ -59,9 +73,8 @@ These hold for the agent from the first step.
 | `.gitignore` | Add only the lines that are missing |
 | `.gitattributes` | Leave it out. It would change the line endings of the project's own files, and the `kb` tool reads both kinds |
 
-5. If the project already has notes, decisions or to-do lists, do not import them yet. That is step 5.
-6. If the project ignores `.claude/`, `*.md` or the vault in Git, say so in step 3: other people and other computers would not get the rules or the logs.
-7. Delete the temporary folder.
+4. If the project already has notes, decisions or to-do lists, do not import them yet. That is step 5.
+5. If the project ignores `.claude/`, `*.md` or the vault in Git, say so in step 3: other people and other computers would not get the rules or the logs.
 
 ## 2. Hear about the project
 
