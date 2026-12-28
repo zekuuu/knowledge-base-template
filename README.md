@@ -74,15 +74,15 @@ flowchart LR
 - **Use more than one at once.** Each session writes its own log, and the rules tell agents to leave alone the files another session is changing.
 - **Nothing to move if you leave.** Cancel one agent, and your project's memory stays where it is.
 
-| Agent | Rules | Skills | Logging reminder |
+| Agent | Reads the rules | Uses the skills | Logging reminder |
 |---|---|---|---|
-| **Claude Code** | Reads them by itself | Loads them by itself | Yes |
-| **GitHub Copilot** | Reads them by itself | Loads them by itself | No |
-| **Codex, Cursor, Windsurf, Jules, Zed, Amp, opencode** and others that read [`AGENTS.md`](https://agents.md) | Reads them by itself | The rules tell it which file to open | No |
-| **Gemini CLI** | After [one setting](https://geminicli.com/docs/cli/gemini-md/): add `AGENTS.md` to `context.fileName` | The rules tell it which file to open | No |
-| **Any other agent** that can open your files | Say "Read AGENTS.md first" | The rules tell it which file to open | No |
+| **Claude Code** | By itself | By itself | Yes |
+| **GitHub Copilot** | By itself | By itself | No |
+| **Codex, Cursor, Windsurf, Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
+| **Gemini CLI** | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | When the rules say so | No |
+| **Any other agent** that can open your files | Say "Read AGENTS.md first" | When the rules say so | No |
 
-<sub>From each tool's own documentation or the AGENTS.md list, December 2026.</sub>
+Taken from each tool's own documentation or the AGENTS.md list in December 2026.
 
 ## Quick start
 
