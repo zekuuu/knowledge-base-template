@@ -1,41 +1,52 @@
 <!doctype html>
 <!--
   Source of the pictures in README.md. Setup deletes this folder from a project.
-  Open in a browser with ?view=compare, check or social. Add &theme=dark or &narrow=1 for the other versions.
+  Open in a browser with ?view=banner, compare, check or social. Add &narrow=1 for the phone version of compare.
   Take the picture of the #shot element at double size, and of the social one at normal size.
+  The scenes are small pixel pictures: campfire.png, banner-scene.png, alone.png and together.png.
 -->
 <html lang="en">
 <meta charset="utf-8">
 <title>README pictures</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Jersey+10&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Jersey+10&display=block" rel="stylesheet">
 <style>
-  :root { --page: #fff; --panel: #fff; --line: #d5dbe1; --text: #1b232c; --soft: #59636e; --you: #eef1f4; --good: #0b6b63; --good-bg: #e4f3f1; --bad: #a83a28; --bad-bg: #fbece8; }
-  [data-theme=dark] { --page: #0d1117; --panel: #131a22; --line: #313b47; --text: #e8edf2; --soft: #9ba7b4; --you: #212a35; --good: #5fd0c2; --good-bg: #12312f; --bad: #ff9b87; --bad-bg: #3a1f1b; }
+  :root { --night: #18203d; --box: #283257; --edge: #7f8bbd; --text: #fff; --soft: #b9c3ea; --gold: #ffd34d; }
   * { box-sizing: border-box; margin: 0; }
-  body { background: var(--page); color: var(--text); font: 400 19px/1.45 'IBM Plex Sans', sans-serif; }
-  #shot { width: 1200px; background: var(--page); }
+  body { color: var(--text); font: 400 28px/1.18 'Jersey 10', sans-serif; }
+  #shot { width: 1200px; }
   section[data-view] { display: none; }
-  code, .mono { font-family: 'IBM Plex Mono', monospace; }
 
-  .compare { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px; padding: 4px; }
+  .banner { display: block !important; position: relative; width: 1280px; height: 420px; background: url(banner-scene.png) 0 0 / 100% 100%; image-rendering: pixelated; white-space: nowrap; }
+  .banner > * { position: absolute; line-height: 1; }
+  .banner .new { left: 104px; top: 60px; font-size: 62px; color: var(--edge); }
+  .banner .continue { left: 104px; top: 122px; font-size: 78px; }
+  .banner .save { left: 106px; top: 202px; font-size: 42px; color: var(--soft); }
+  .banner svg { left: 56px; top: 138px; }
+  .banner footer { left: 56px; bottom: 34px; font-size: 52px; }
+  .banner .name { font-size: 38px; transform: translateX(-50%); }
+
+  .compare { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px; }
   .narrow .compare { grid-template-columns: 1fr; }
-  .narrow#shot { width: 620px; }
-  .narrow { font-size: 23px; }
-  .panel { border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel); display: flex; flex-direction: column; overflow: hidden; }
-  .panel h2 { font-size: 1.1em; font-weight: 600; padding: 16px 22px; border-bottom: 1.5px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
-  .panel h2 span { font-weight: 400; color: var(--soft); }
-  .talk { padding: 22px; display: grid; gap: 14px; flex: 1; align-content: start; }
-  .you { justify-self: end; max-width: 84%; background: var(--you); border-radius: 12px 12px 3px 12px; padding: 10px 16px; }
-  .agent { max-width: 94%; }
-  .agent ol { padding-left: 1.4em; margin-top: 4px; }
-  .read { display: grid; gap: 6px; font-size: .84em; color: var(--good); }
-  .read div::before { content: 'Read  '; color: var(--soft); white-space: pre; }
-  .result { padding: 15px 22px; font-weight: 600; }
-  .bad .result { background: var(--bad-bg); color: var(--bad); }
-  .good .result { background: var(--good-bg); color: var(--good); }
+  .narrow#shot { width: 588px; }
+  .narrow { font-size: 32px; }
+  .panel { background: var(--night); display: flex; flex-direction: column; }
+  .scene { height: 192px; background: url(alone.png) 0 0 / 100% 100%; image-rendering: pixelated; padding: 26px 28px; }
+  .good .scene { background-image: url(together.png); }
+  .scene h2 { font-size: 60px; line-height: 1; font-weight: 400; color: var(--soft); }
+  .good h2 { color: var(--gold); }
+  .scene p { color: var(--soft); }
+  .talk { padding: 28px; display: grid; gap: 20px; flex: 1; align-content: start; }
+  .you { justify-self: end; max-width: 86%; background: var(--box); padding: 8px 16px; margin: 4px; box-shadow: 0 -4px var(--edge), 0 4px var(--edge), -4px 0 var(--edge), 4px 0 var(--edge); }
+  .agent { max-width: 96%; }
+  .agent ol { padding-left: 1.2em; }
+  .read { display: grid; gap: 2px; color: #9ff0c0; }
+  .read div::before { content: 'Read  '; color: var(--edge); white-space: pre; }
+  .result { padding: 18px 28px; font-size: 1.12em; }
+  .bad .result { background: #7a2d1a; color: #ffd9c8; }
+  .good .result { background: var(--gold); color: #15171c; }
 
-  .terminal { display: block !important; background: #10161d; color: #d7dee6; padding: 26px 30px; font: 400 18px/1.62 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .terminal .p { color: #7fcfae; } .terminal .f { color: #ff9b87; font-weight: 600; } .terminal .n { color: #8fb8e8; } .terminal .d { color: #97a3b0; }
+  .terminal { display: block !important; background: var(--night); color: #e6e8ee; padding: 26px 30px; font: 400 18px/1.62 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .terminal .p { color: #9ff0c0; } .terminal .f { color: #ff9a5c; font-weight: 600; } .terminal .n { color: var(--gold); } .terminal .d { color: var(--soft); }
 
   .social { display: block !important; position: relative; width: 1280px; height: 640px; background: url(campfire.png) 0 0 / 100% 100%; image-rendering: pixelated; color: #fff; white-space: nowrap; }
   .social > * { position: absolute; font: 400 52px/1 'Jersey 10', sans-serif; }
@@ -47,9 +58,20 @@
   .social footer { left: 56px; bottom: 30px; }
 </style>
 <div id="shot">
+  <section data-view="banner">
+    <div class="new">New chat</div>
+    <div class="continue">Continue</div>
+    <div class="save">Day 214. No dark mode.</div>
+    <svg width="32" height="48" viewBox="0 0 8 12" shape-rendering="crispEdges" fill="#ffd34d"><path d="M0 0h2v2h2v2h2v4h-2v2h-2v2h-2z"/></svg>
+    <footer>One memory for all</footer>
+    <div class="name" style="left: 574px; top: 206px; color: #f0a080">Claude Code</div>
+    <div class="name" style="left: 724px; top: 166px; color: #ffffff">Codex</div>
+    <div class="name" style="left: 1034px; top: 166px; color: #8fa9f0">Cursor</div>
+    <div class="name" style="left: 1184px; top: 206px; color: #c09af5">Copilot</div>
+  </section>
   <section data-view="compare">
     <div class="panel bad">
-      <h2>Without it <span>Tuesday, new session</span></h2>
+      <div class="scene"><h2>Without it</h2><p>Tuesday, new session</p></div>
       <div class="talk">
         <div class="you">Add a settings page.</div>
         <div class="agent">Done! I also added a dark mode switch and moved everything to a new state library.</div>
@@ -57,13 +79,13 @@
         <div class="agent">You're right, sorry. Let me undo that.</div>
         <div class="you">I said this yesterday...</div>
       </div>
-      <div class="result">Nothing was written down. Wednesday starts the same way.</div>
+      <div class="result">Nothing was written down for Wednesday.</div>
     </div>
     <div class="panel good">
-      <h2>With it <span>Tuesday, new session</span></h2>
+      <div class="scene"><h2>With it</h2><p>Tuesday, new session</p></div>
       <div class="talk">
         <div class="you">Add a settings page.</div>
-        <div class="read mono"><div>ADR-004 No dark mode</div><div>Owner preferences</div><div>Changelog, latest rows</div></div>
+        <div class="read"><div>ADR-004 No dark mode</div><div>Owner preferences</div><div>Changelog, latest rows</div></div>
         <div class="agent">One question first. Where are settings saved?
           <ol><li>With the account (recommended)</li><li>On the device only</li></ol></div>
         <div class="you">1</div>
@@ -110,10 +132,9 @@ NOTE  25 page(s) are not filled in yet.
   const q = new URLSearchParams(location.search)
   const view = q.get('view') ?? 'compare'
   const shot = document.getElementById('shot')
-  document.documentElement.dataset.theme = q.get('theme') ?? 'light'
   if (q.has('narrow')) shot.classList.add('narrow')
   if (view === 'check') shot.style.width = '940px'
-  if (view === 'social') shot.style.width = '1280px'
+  if (view === 'social' || view === 'banner') shot.style.width = '1280px'
   const section = document.querySelector(`[data-view=${view}]`)
   section.classList.add(view === 'check' ? 'terminal' : view)
   if (view === 'check') {
