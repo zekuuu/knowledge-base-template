@@ -1,14 +1,14 @@
 <div align="center">
 
-# Knowledge Base Template
+# Where Were We
 
 ### You explained it yesterday. Your AI agent forgot it today.
 
 So you explain it again. And it undoes the thing you already decided. Again.<br>
-This template gives your repo a memory: your agent reads what was decided before it works,<br>
-and writes down what it did after. You can read it all too, in Obsidian or on GitHub.
+<b>Where Were We</b> is a knowledge base template that gives your repo a memory. Your agent reads what was decided before it works, and writes down what it did after.<br>
+You can read it all too, in Obsidian or on GitHub.
 
-[![Release](https://img.shields.io/github/v/release/zekuuu/knowledge-base-template?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/knowledge-base-template/releases)
+[![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
 [![Node.js 20 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
@@ -59,7 +59,7 @@ You are not bad at prompting. The reasons were never written down where the next
 Open your project in your AI agent, new or existing, and paste this:
 
 ```text
-Set up https://github.com/zekuuu/knowledge-base-template here by following its SETUP.md, and keep my files.
+Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, and keep my files.
 ```
 
 There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell.
@@ -71,10 +71,10 @@ There is nothing to download first, and an empty folder is fine. Your agent gets
 <details>
 <summary><b>I'd rather start from a new GitHub repository</b></summary>
 
-[Create a repository from this template](https://github.com/new?template_name=knowledge-base-template&template_owner=zekuuu) and choose **Private**, or use a terminal:
+[Create a repository from this template](https://github.com/new?template_name=where-were-we&template_owner=zekuuu) and choose **Private**, or use a terminal:
 
 ```sh
-gh repo create my-project --template zekuuu/knowledge-base-template --private --clone
+gh repo create my-project --template zekuuu/where-were-we --private --clone
 ```
 
 Then open it in your agent and say:
@@ -304,7 +304,7 @@ No. The `kb` tool works on your files only and makes no network requests. What y
 
 ## Change the template
 
-Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/knowledge-base-template/issues) or a pull request. When an agent helps you, tell it first: "This is the template. Do not set it up."
+Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/where-were-we/issues) or a pull request. When an agent helps you, tell it first: "This is the template. Do not set it up."
 
 - **Keep it general.** No names or rules of any one project.
 - **Edit `AGENTS.md`, then copy it:** `node Knowledge-Base/07-AI-Agents/tools/kb.mjs sync-agents` writes `CLAUDE.md`.
