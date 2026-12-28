@@ -4,9 +4,9 @@
 
 # Where Were We
 
-### You explained it yesterday. Your AI agent forgot it today.
+### Your AI agents have memory. Your project doesn't.
 
-So you explain it again. And it undoes the thing you already decided. Again.<br>
+Claude Code keeps its own notes. Codex keeps its own. Neither can tell the other why you dropped dark mode.<br>
 <b>Where Were We</b> is a knowledge base template that gives your repo one memory for all your AI agents.<br>
 Claude Code, Codex, Cursor, Copilot: they all read what was decided, and write down what they did.<br>
 You can read it all too, in Obsidian or on GitHub.
@@ -17,7 +17,7 @@ You can read it all too, in Obsidian or on GitHub.
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-[**Quick start: one prompt**](#quick-start) · [Works with your agents](#one-memory-for-all-your-agents) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
+[**Quick start: one prompt**](#quick-start) · [Works with your agents](#one-memory-for-all-your-agents) · [Where and why](#ask-where-ask-why) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -48,7 +48,8 @@ You are not bad at prompting. The reasons were never written down where the next
 | An old decision gets undone by accident | Decisions have a record with the reason, and the agent checks it before it touches anything |
 | "Why did we do it this way?" | The agent logs every change, with your request in your own words |
 | "I already told you, no dark mode" | Say a preference once. It is written down and applies from then on |
-| The docs were true in March | `kb check` finds missing logs, made-up times, broken links and wrong counts |
+| You reread old chats to find where you stopped | `kb where` shows it on one screen |
+| The docs were true in March | `kb check` lists pages older than the code they describe, and finds missing logs and broken links |
 
 ### Who it is for
 
@@ -75,7 +76,7 @@ flowchart LR
 - **Use more than one at once.** Each session writes its own log, and the rules tell agents to leave alone the files another session is changing.
 - **Nothing to move if you leave.** Cancel one agent, and your project's memory stays where it is.
 
-| Agent | Reads the rules | Uses the skills | Logging reminder |
+| Agent | Reads the rules | Uses the skills | Automatic reminders |
 |---|---|---|---|
 | **Claude Code** | By itself | By itself | Yes |
 | **GitHub Copilot** | By itself | By itself | No |
@@ -84,6 +85,56 @@ flowchart LR
 | **Any other agent** that can open your files | Say "Read AGENTS.md first" | When the rules say so | No |
 
 Taken from each tool's own documentation or the AGENTS.md list in December 2026.
+
+## Ask where. Ask why.
+
+The rules tell your agent when to run these, Claude Code sees the first one when a session starts, and you can run them too. This is real output from an invented project.
+
+**Where were we?** The last requests, decisions, open items and outdated pages, on one screen:
+
+```text
+$ kb where
+My App, Monday, December 28, 2026 — 13:01 PHT
+Branch main. Nothing uncommitted.
+
+LAST REQUESTS
+- Tuesday, December 22, 2026 — 14:32 PHT, Cursor: Add a settings page (Completed)
+  Asked: "Add a settings page." Saved with the account
+- Saturday, December 19, 2026 — 16:40 PHT, Codex: Limit login attempts (Completed)
+  Asked: "someone tried 400 passwords last night, stop that"
+  Next Steps: Tell people how long to wait
+- Monday, December 14, 2026 — 10:20 PHT, Claude Code: Remove dark mode (Completed)
+  Asked: "drop dark mode, nobody uses it"
+
+LATEST DECISIONS
+- ADR-004 No dark mode (Accepted by Alex)
+
+OPEN (2)
+- FIX: Settings do not save on a slow connection
+- DECIDE: Do we email people after a blocked login?
+
+PAGES OLDER THAN THE WORK (1)
+- My-App-Knowledge-Base/02-Architecture/Login.md: src/login.js changed 14 days after "Last checked"
+```
+
+**Why is this here?** `git blame` shows who changed a line. This shows what you asked for, and the reason:
+
+```text
+$ kb why src/theme.js
+src/theme.js: 1 decision(s) and 1 request(s)
+
+ADR-004 No dark mode (Accepted by Alex)
+  Decided: One light theme. Dark mode doubled the design work and two people used it.
+  Record:  My-App-Knowledge-Base/06-Decisions/ADR-004-No-dark-mode.md
+
+Monday, December 14, 2026 — 10:20 PHT, Claude Code
+  Asked:   "drop dark mode, nobody uses it"
+  Changed: Removed the switch. Kept the empty theme() call, because old saved settings still use it
+  Reason:  ADR-004
+  Log:     My-App-Knowledge-Base/08-Logs/Agent-Sessions/2026-12-14-drop-dark-mode.md
+```
+
+That empty `theme()` call is the kind of odd-looking line that the next agent deletes.
 
 ## Quick start
 
@@ -146,7 +197,7 @@ sequenceDiagram
     participant B as Codex, Tuesday
     You->>A: "Drop dark mode"
     A->>K: Decision, log and changelog row
-    Note over A: Session ends, and the agent forgets
+    Note over A: Session ends. Codex never saw it
     You->>B: "Add a settings page"
     B->>K: Reads rules, decisions and recent changes
     B->>You: Asks one question, with a recommendation
@@ -196,8 +247,8 @@ Next Steps: None
 | [`Knowledge-Base/`](Knowledge-Base/README.md) | The Obsidian vault: project pages, decisions, preferences, logs, issues, references. Setup renames it to `<Project>-Knowledge-Base/` |
 | [`optional-folders/`](optional-folders) | 16 more folders. Setup adds the ones you choose and deletes the rest |
 | [`.claude/skills/`](.claude/skills) | Six procedures: fill in pages, record a decision, sync the docs, audit the issues, sort feedback, hand off work |
-| [`.claude/settings.json`](.claude/settings.json) | Stops Claude Code from reading common secret files, and sends it back once if it changed something without logging it |
-| [`kb`](#the-kb-tool) | Real timestamps, new logs and decisions, indexes, counts and checks |
+| [`.claude/settings.json`](.claude/settings.json) | Shows Claude Code where you left off, stops it from reading common secret files, and sends it back once if it changed something without logging it |
+| [`kb`](#the-kb-tool) | Where you left off, why a file is the way it is, real timestamps, new logs and decisions, counts and checks |
 
 ### Folders
 
@@ -217,7 +268,7 @@ my-project/
 ├── CLAUDE.md                      The same rules, for Claude Code
 ├── README.md                      Your project's own README
 ├── .claude/
-│   ├── settings.json              Closed secret files, logging reminder
+│   ├── settings.json              Closed secret files, reminders
 │   └── skills/                    Six procedures
 └── My-Project-Knowledge-Base/     Open this folder in Obsidian
     ├── 00-Project-Core/           Overview, scope, facts, people
@@ -247,6 +298,8 @@ node My-Project-Knowledge-Base/07-AI-Agents/tools/kb.mjs check
 
 | Command | Use |
 |---|---|
+| `kb where` | The last requests, decisions, open items and outdated pages |
+| `kb why path` | The decisions and requests behind a file or folder |
 | `kb now` | The real date and time, for logs |
 | `kb log short-topic` | A new session log |
 | `kb adr Short title` | A new decision record |
@@ -254,7 +307,7 @@ node My-Project-Knowledge-Base/07-AI-Agents/tools/kb.mjs check
 | `kb check` | Check everything. It changes nothing |
 | `kb version` | The template version this project came from |
 
-`kb help` lists the rest. Your agent runs these for you. This is what it looks like when three things are wrong:
+`kb help` lists the rest. Your agent runs these for you. `kb check` ends with an error when something fails, so it also works in a Git hook or in CI. This is what it looks like when three things are wrong:
 
 <img alt="Real output of kb check. Fourteen checks pass and three fail: changed files without a session log, a changelog row that says Monday on a date that is a Tuesday, and a link to a page that does not exist." src="template-assets/kb-check.png" width="820">
 
@@ -280,6 +333,59 @@ in the 07-AI-Agents README, and keep my pages, logs and rules.
 ## Questions
 
 <details>
+<summary><b>My agent already has memory. Why this?</b></summary>
+
+It does, and you can keep it on. It solves a different problem:
+
+- [Claude Code](https://code.claude.com/docs/en/memory) and [Codex](https://learn.chatgpt.com/docs/customization/memories) keep their memory on your computer, each for itself. Codex's is off until you turn it on.
+- [Copilot](https://docs.github.com/en/copilot/concepts/agents/copilot-memory) keeps facts about a repository for Copilot, and deletes a fact that goes unused for 28 days.
+
+Those are notes an agent took for itself. This is the project's own record: what you asked for in your words, what was decided and why, and what is still open. It is in Git, so you can read it, review it and correct it, and every agent gets the same one. Codex's documentation gives the same advice: keep required guidance in `AGENTS.md` or in documentation in the repo.
+
+If you use one agent on one computer and never come back to old work, its own memory may be enough.
+
+</details>
+
+<details>
+<summary><b>How is it different from claude-mem, agentmemory or Beads?</b></summary>
+
+[claude-mem](https://github.com/thedotmack/claude-mem) and [agentmemory](https://github.com/rohitg00/agentmemory) record sessions by themselves and let agents search them, through a service that runs on your computer. [Beads](https://github.com/gastownhall/beads) is an issue tracker for agents, with a database. They are good at recall and at large amounts of work.
+
+This is only Markdown and one script. Nothing runs in the background, there is no database, and a person can read all of it. It records less, on purpose: requests, decisions and reasons, not every step. You can use both.
+
+</details>
+
+<details>
+<summary><b>So it's just Markdown files?</b></summary>
+
+Yes, on purpose. Anything can read them, they show up in a diff, and they still open in ten years. The parts that are more than files are the rules that make every agent write them the same way, and the `kb` tool that checks the result and answers from it.
+
+</details>
+
+<details>
+<summary><b>Is it an orchestrator or an agent harness?</b></summary>
+
+No. It does not start, control or connect agents. It is what they read before they work and write after it, whichever tool runs them.
+
+</details>
+
+<details>
+<summary><b>Didn't a study find that files like AGENTS.md don't help?</b></summary>
+
+[One did](https://iclr.cc/virtual/2026/10021142): they did not raise the share of tasks solved, and they cost over 20% more. Its advice is to write down only what is needed.
+
+That is a fair warning, and nobody has measured this template that way. What it promises is not a smarter agent. It is that you can find out later what was decided, by whom and why. `AGENTS.md` here is about 2,800 words, so remove the rules your project does not need.
+
+</details>
+
+<details>
+<summary><b>Won't the notes go out of date?</b></summary>
+
+Some will, so the tool looks for it. When a page names a file, and that file changed more than a day after the page was last checked, `kb where` and `kb check` list the page. They can't tell whether the page is wrong, and they can't see files that no page names.
+
+</details>
+
+<details>
 <summary><b>I already have a CLAUDE.md. Why would I need this?</b></summary>
 
 One file holds rules well. It does not hold what you decided in October, why, what changed since, or what is still open. This adds those, with a place for each and a command that checks them. Your own rules are merged in, not replaced.
@@ -303,7 +409,7 @@ For a weekend script, yes. For anything you will come back to, start with the re
 <details>
 <summary><b>Does it use more tokens?</b></summary>
 
-Some. The agent reads the rules and a few pages at the start of a session, and writes a log after each change. In return, you spend less on explaining things again and on undoing wrong guesses.
+Yes. The agent reads the rules and a few pages at the start of a session, and writes a log after each change. `kb where` keeps the reading short: in one real project with 698 session logs it printed about 300 words, while the changelog and issues list behind it held about 58,000. Whether you save more than you spend depends on how often you explain things again.
 
 </details>
 
