@@ -1,5 +1,7 @@
 <div align="center">
 
+<img alt="A pixel art game menu with two choices, New chat and Continue. Continue is selected. Four robots with terminal screens for heads, named Claude Code, Codex, Cursor and Copilot, share one campfire." src="template-assets/banner.png">
+
 # Where Were We
 
 ### You explained it yesterday. Your AI agent forgot it today.
@@ -20,10 +22,8 @@ You can read it all too, in Obsidian or on GitHub.
 </div>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="template-assets/compare-dark-narrow.png">
-  <source media="(max-width: 640px)" srcset="template-assets/compare-light-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="template-assets/compare-dark.png">
-  <img alt="An invented example with the same request in two sessions. Without the template, the agent adds dark mode that was dropped last week and a library nobody asked for, and nothing is written down. With it, the agent reads the decision against dark mode first, asks one question, does the work and logs it." src="template-assets/compare-light.png">
+  <source media="(max-width: 640px)" srcset="template-assets/compare-narrow.png">
+  <img alt="An invented example with the same request in two sessions. Without the template, the agent adds dark mode that was dropped last week and a library nobody asked for, and nothing is written down. With it, the agent reads the decision against dark mode first, asks one question, does the work and logs it." src="template-assets/compare.png">
 </picture>
 
 ## Sound familiar?
@@ -62,6 +62,7 @@ You are not bad at prompting. The reasons were never written down where the next
 Start in Claude Code, go on in Codex, finish in Cursor. Hit your limit halfway? Open the next agent and ask: **"Where were we?"**
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#283257', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7f8bbd', 'lineColor': '#7f8bbd', 'edgeLabelBackground': '#283257', 'tertiaryTextColor': '#ffffff'}}}%%
 flowchart LR
     A[Claude Code] <--> K[("Your repo:<br>rules, decisions,<br>logs, open issues")]
     B[Codex] <--> K
@@ -120,6 +121,7 @@ Read SETUP.md and do it from start to end.
 Setup takes one message and a few taps.
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#283257', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7f8bbd', 'lineColor': '#7f8bbd', 'edgeLabelBackground': '#283257', 'tertiaryTextColor': '#ffffff'}}}%%
 flowchart TD
     A([You describe the project]) --> B[You confirm once:<br>project, folders, settings]
     B --> C{Full document<br>or existing code?}
@@ -136,8 +138,9 @@ You can fill in the empty pages later. Give your agent the document and say "fil
 One session leaves behind what the next one needs, even when the next one is a different agent:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'actorBkg': '#283257', 'actorTextColor': '#ffffff', 'actorBorder': '#7f8bbd', 'actorLineColor': '#7f8bbd', 'signalColor': '#6b78b4', 'signalTextColor': '#6b78b4', 'noteBkgColor': '#ffd34d', 'noteTextColor': '#15171c', 'noteBorderColor': '#ffd34d'}}}%%
 sequenceDiagram
-    actor You
+    participant You
     participant A as Claude Code, Monday
     participant K as Knowledge base
     participant B as Codex, Tuesday
@@ -154,6 +157,7 @@ sequenceDiagram
 Every request that changes something goes through the same steps:
 
 ```mermaid
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#283257', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7f8bbd', 'lineColor': '#7f8bbd', 'edgeLabelBackground': '#283257', 'tertiaryTextColor': '#ffffff'}}}%%
 flowchart LR
     A[Read the rules,<br>decisions, logs] --> B[Ask what<br>is unclear]
     B --> C[Do the work]
