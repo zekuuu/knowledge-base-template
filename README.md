@@ -459,5 +459,5 @@ Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/wher
 
 <div align="center">
 <br>
-<sub>Made by <a href="https://zeankurt.vercel.app">Zean Kurt Balboa</a></sub>
+<sub>Made by <a href="https://www.zeankurt.dev">Zean Kurt Balboa</a></sub>
 </div>
