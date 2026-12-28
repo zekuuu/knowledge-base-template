@@ -4,6 +4,24 @@ All notable changes to Where Were We, the knowledge base template. The format fo
 
 Under "To update", each version says what an existing project has to do. The steps are in the `07-AI-Agents` README of every project.
 
+## [0.2.0] - 2026-12-28
+
+### Added
+
+- `kb where` answers "Where were we?" on one screen: the last requests, latest decisions, open items and old pages.
+- `kb why <path>` shows the decisions and requests behind a file or folder.
+- `kb check` lists pages that are older than the work: a file they name changed more than a day after "Last checked". A `**Covers:**` line makes a page watch whole folders.
+- Claude Code sees the screen of `kb where` when a session starts. Rules in `AGENTS.md` tell every agent when to run `kb where` and `kb why`, and four skills use them.
+
+### Changed
+
+- The README says what built-in agent memory and other memory tools do, and how this differs.
+- New pictures and chart colors in the README.
+
+### To update
+
+Replace `tools/kb.mjs`, and bring in the changes to `AGENTS.md`, `Start-Here.md`, the `tools` README, the skills and `.claude/settings.json`. Nothing has to be renamed. `kb check` can list old pages the first time. They are notes, not failures.
+
 ## [0.1.0] - 2026-12-27
 
 First numbered version. The template was first published on December 26, 2026, without a number.
@@ -23,4 +41,5 @@ First numbered version. The template was first published on December 26, 2026, w
 
 A project made before December 27, 2026 has no `kb version`. Treat it as older than 0.1.0, and follow "Updating from the template" in this version's `Knowledge-Base/07-AI-Agents/README.md`.
 
+[0.2.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.2.0
 [0.1.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.1.0

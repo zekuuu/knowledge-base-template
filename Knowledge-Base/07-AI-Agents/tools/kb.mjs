@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 /** The version of the template that this file came from, and where to find newer ones. */
-const VERSION = '0.1.0'
+const VERSION = '0.2.0'
 const TEMPLATE_URL = 'https://github.com/zekuuu/where-were-we'
 
 /** The line at the top of AGENTS.md and CLAUDE.md that stops work until setup is finished. */
@@ -56,6 +56,15 @@ function git(args) {
   }
 }
 
+/** The same without a shell, for arguments that hold paths or signs a shell would change. */
+function gitWith(...args) {
+  try {
+    return execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 256 * 1024 * 1024 })
+  } catch {
+    return null
+  }
+}
+
 /** Uncommitted files of this project as { code, path }, or null outside a Git repository. */
 function changedFiles() {
   const status = git('status --porcelain -z --untracked-files=all -- .')
@@ -85,6 +94,15 @@ function clock(date = new Date()) {
     stamp: `${parts.weekday}, ${parts.month} ${parts.day}, ${parts.year} — ${parts.hour}:${parts.minute} ${timezoneLabel}`,
     day: `${parts.year}-${month}-${parts.day}`,
   }
+}
+
+/** The moment that a written timestamp names, or null. */
+function moment(text) {
+  const m = text.match(STAMP)
+  if (!m) return null
+  const local = Date.UTC(+m[4], MONTHS.indexOf(m[2]), +m[3], +m[5], +m[6])
+  const shown = clock(new Date(local)).stamp.match(STAMP)
+  return local - (Date.UTC(+shown[4], MONTHS.indexOf(shown[2]), +shown[3], +shown[5], +shown[6]) - local)
 }
 
 /** The page with new text between <!-- name:start --> and <!-- name:end -->. */
@@ -196,6 +214,154 @@ const value = (text, name) => {
   return m ? m[1].trim() : null
 }
 
+/** The files that a page names in code marks or links, and the folders on its "Covers" line. */
+function named(page, text) {
+  const plain = text.replace(/^\s*(```|~~~)[\s\S]*?^\s*\1/gm, '')
+  const clean = (s) => s.trim().replace(/^\.?\//, '').replace(/:\d+(-\d+)?$/, '')
+  const files = [
+    ...[...plain.matchAll(/`([^`\n]+)`/g)].map((m) => clean(m[1])),
+    ...[...plain.matchAll(/\]\(\s*<?([^)\s>#]+)/g)].filter((m) => !/^[a-z][a-z0-9+.-]*:/i.test(m[1])).map((m) => rel(resolve(dirname(page), decoded(m[1])))),
+  ]
+  const covers = plain.match(/^\*\*Covers:\*\*(.*)$/m)?.[1] ?? ''
+  return { files: new Set(files), folders: [...covers.matchAll(/`([^`]+\/)`/g)].map((m) => clean(m[1])) }
+}
+
+const DAY = 24 * 60 * 60 * 1000
+/** Pages whose files changed more than a day after "Last checked". The day leaves room for work that is committed later. */
+function stalePages() {
+  const pages = walk(KB).filter((p) => !p.startsWith(TEMPLATES) && !p.startsWith(LOGS) && !p.startsWith(ADRS)).flatMap((p) => {
+    const text = read(p)
+    const line = text.match(/^\*\*Last checked:\*\*(.*)$/m)?.[1] ?? ''
+    const at = /not filled in yet/.test(line) ? null : moment(line)
+    return at === null ? [] : [{ p, at, ...named(p, text) }]
+  })
+  if (!pages.length) return []
+  const since = Math.min(...pages.map((p) => p.at))
+  const history = gitWith('-c', 'core.quotePath=false', 'log', `--since=${Math.floor(since / 1000)}`, '--format=@%ct', '--name-only', '--relative', '--', '.')
+  if (history === null) return []
+  const times = new Map()
+  let when = 0
+  for (const line of history.split('\n')) {
+    if (/^@\d+$/.test(line)) when = +line.slice(1) * 1000
+    else if (line && !times.has(line)) times.set(line, when)
+  }
+  for (const { path } of changedFiles() ?? []) times.set(path, fileTime(path) ?? Date.now())
+  const outside = [...times].filter(([f]) => !f.startsWith(`${rel(KB)}/`))
+  return pages.flatMap(({ p, at, files, folders }) => {
+    const later = (from) => outside.filter(([f, t]) => t > from + DAY && (files.has(f) || folders.some((d) => f.startsWith(d)))).sort((a, b) => b[1] - a[1])
+    if (!later(at).length) return []
+    // A page that was committed late was still checked together with the work it was committed with.
+    const committed = +(gitWith('log', '-1', '--format=%ct', '-G', '^\\*\\*Last checked:', '--', rel(p)) ?? 0) * 1000
+    const from = Math.max(at, committed)
+    const found = later(from)
+    if (!found.length) return []
+    const [file, time] = found[0]
+    const days = Math.round((time - at) / DAY)
+    return [`${rel(p)}: ${file} ${existsSync(join(ROOT, file)) ? 'changed' : 'was removed'} ${days} day${days === 1 ? '' : 's'} after "Last checked"${found.length > 1 ? `, and ${found.length - 1} more` : ''}`]
+  })
+}
+
+// ---------- where and why ----------
+
+const clip = (text, max) => {
+  const line = (text ?? '').replace(/\s+/g, ' ').trim()
+  return line.length > max ? `${[...line].slice(0, max - 3).join('').trimEnd()}...` : line
+}
+/** Session logs, newest first. */
+const history = () => sessionLogs().map((f) => {
+  const text = read(join(SESSIONS, f))
+  const get = (name) => value(text, name) ?? ''
+  return { f, text, get, when: get('Date/Day/Time'), at: moment(get('Date/Day/Time')) ?? (Date.parse(f.slice(0, 10)) || 0) }
+}).sort((a, b) => b.at - a.at || b.f.localeCompare(a.f))
+
+/** Open items as { tag, title }, the most pressing kind first. */
+function openIssues() {
+  const items = issueFiles().flatMap((p) => {
+    let fenced = false
+    return read(p).split('\n').flatMap((line) => {
+      if (/^\s*(```|~~~)/.test(line)) fenced = !fenced
+      const m = fenced ? null : line.match(/^\s*(?:-|\d+\.) \[ \] \*\*\[([A-Z]+)\]\*\*\s*(.*)$/)
+      return m && OPEN.includes(m[1]) ? [{ tag: m[1], title: m[2].match(/^\*\*(.+?)\*\*/)?.[1] ?? m[2] }] : []
+    })
+  })
+  return items.sort((a, b) => OPEN.indexOf(a.tag) - OPEN.indexOf(b.tag))
+}
+
+function where() {
+  const out = []
+  const project = existsSync(join(ROOT, 'AGENTS.md')) ? read(join(ROOT, 'AGENTS.md')).match(/^You are working on \*\*(.+?)\*\*/m)?.[1] : null
+  out.push(`${project ?? basename(ROOT)}, ${clock().stamp}`)
+  const changed = changedFiles()
+  if (changed) {
+    const paths = changed.map((c) => c.path)
+    const branch = (git('branch --show-current') ?? '').trim() || 'no branch'
+    out.push(`Branch ${branch}. ${paths.length ? `${paths.length} uncommitted file(s): ${paths.slice(0, 5).join(', ')}${paths.length > 5 ? ' ...' : ''}` : 'Nothing uncommitted.'}`)
+  }
+  const logs = history()
+  out.push('', logs.length ? 'LAST REQUESTS' : 'No session logs yet.')
+  for (const l of logs.slice(0, 3)) {
+    out.push(`- ${clip(l.when, 60)}, ${clip(l.get('Agent'), 40)}: ${clip(l.get('Task'), 100)} (${clip(l.get('Status'), 60)})`)
+    out.push(`  Asked: ${clip(l.get('Prompt/Request'), 160)}`)
+    for (const name of ['Known Issues', 'Next Steps']) if (l.get(name) && !/^(none|n\/a|-)\b\.?$/i.test(l.get(name))) out.push(`  ${name}: ${clip(l.get(name), 160)}`)
+  }
+  const adrs = adrFiles().map(readAdr).slice(-3).reverse()
+  if (adrs.length) out.push('', 'LATEST DECISIONS', ...adrs.map((a) => `- ADR-${a.num} ${clip(a.title, 100)} (${clip(a.status, 60) || 'no status'})`))
+  const open = openIssues()
+  out.push('', open.length ? `OPEN (${open.length})` : 'Nothing open in the issues list.', ...open.slice(0, 5).map((i) => `- ${i.tag}: ${clip(i.title, 100)}`))
+  if (open.length > 5) out.push(`- ... and ${open.length - 5} more`)
+  const stale = stalePages()
+  if (stale.length) out.push('', `PAGES OLDER THAN THE WORK (${stale.length})`, ...stale.slice(0, 5).map((s) => `- ${s}`))
+  if (stale.length > 5) out.push(`- ... and ${stale.length - 5} more`)
+  console.log(out.join('\n'))
+}
+
+function why(input) {
+  if (!input) throw new Error('Give a file or folder, for example: kb why src/settings.js')
+  const here = resolve(input)
+  const full = existsSync(here) ? here : resolve(ROOT, input)
+  const path = rel(full)
+  if (!path || path.startsWith('..')) throw new Error(`${input} is not a file or folder inside this project.`)
+  const folder = statSync(full, { throwIfNoEntry: false })?.isDirectory() ?? false
+  const escaped = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  // Older logs hold the names the file had before it was moved or renamed.
+  const moves = folder ? '' : gitWith('-c', 'core.quotePath=false', 'log', '--follow', '--diff-filter=R', '--name-status', '--format=', '--', path) ?? ''
+  const top = (git('rev-parse --show-prefix') ?? '').trim()
+  const earlier = [...new Set([...moves.matchAll(/^R\d*\t([^\t\n]+)\t/gm)].map((m) => m[1]).filter((f) => f.startsWith(top)).map((f) => f.slice(top.length)))].filter((f) => f !== path)
+  // Pages are often written without the name of the knowledge base folder.
+  const inside = path.startsWith(`${rel(KB)}/`) ? [path.slice(rel(KB).length + 1)] : []
+  // A name without its folder counts only when no other file has it.
+  const files = (gitWith('-c', 'core.quotePath=false', 'ls-files', '--cached', '--others', '--exclude-standard') ?? '').split('\n')
+  const bare = !folder && files.filter((f) => basename(f) === basename(path)).length === 1 ? [basename(path)] : []
+  const exact = new RegExp(`(?<![\\p{L}\\p{N}_./-])(?:\\./)?(?:${[path, ...earlier, ...inside, ...bare].map(escaped).join('|')})${folder ? '(?=/|(?![\\p{L}\\p{N}_.-]))' : '(?![\\p{L}\\p{N}_/-]|\\.[\\p{L}\\p{N}])'}`, 'u')
+  const parents = [...path.matchAll(/\//g)].map((m) => path.slice(0, m.index + 1))
+  const names = (text) => exact.test(text) || text.split(/[\s,;`()]+/).some((t) => parents.includes(t.replace(/^\.\//, '')))
+  const logs = history().filter((l) => names(l.get('Files Modified')))
+  // A request that names many decisions was wide work, so those say little about this one file.
+  const numbers = new Set(logs.flatMap((l) => {
+    const cited = new Set([...`${l.get('Reason')} ${l.get('Changes Made')}`.matchAll(/ADR-(\d+)/g)].map((m) => +m[1]))
+    return cited.size > 3 ? [] : [...cited]
+  }))
+  // Decisions that name the file come first, then the ones its requests give as their reason.
+  const direct = (a) => (exact.test(a.text) ? 1 : 0)
+  const adrs = adrFiles().map(readAdr).filter((a) => numbers.has(+a.num) || direct(a)).reverse().sort((a, b) => direct(b) - direct(a))
+  if (!logs.length && !adrs.length) {
+    console.log(`No session log or decision names ${path}. It can be older than this knowledge base, or was changed without a log. Ask the owner before you remove something that looks odd.`)
+    return
+  }
+  console.log(`${path}: ${adrs.length} decision(s) and ${logs.length} request(s)${earlier.length ? `. Earlier name: ${earlier.join(', ')}` : ''}`)
+  for (const a of adrs.slice(0, 5)) {
+    const decision = a.text.match(/^## Decision\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1]
+    console.log(`\nADR-${a.num} ${a.title} (${clip(a.status, 80) || 'no status'})\n  Decided: ${clip(decision, 240) || 'not written'}\n  Record:  ${rel(ADRS)}/${a.file}`)
+  }
+  if (adrs.length > 5) console.log(`\n... and ${adrs.length - 5} more: ${adrs.slice(5).map((a) => `ADR-${a.num}`).join(', ')}`)
+  for (const l of logs.slice(0, 10)) {
+    console.log(`\n${clip(l.when, 60)}, ${clip(l.get('Agent'), 40)}\n  Asked:   ${clip(l.get('Prompt/Request'), 240)}\n  Changed: ${clip(l.get('Changes Made'), 240)}`)
+    if (l.get('Reason')) console.log(`  Reason:  ${clip(l.get('Reason'), 240)}`)
+    console.log(`  Log:     ${rel(SESSIONS)}/${l.f}`)
+  }
+  if (logs.length > 10) console.log(`\n... and ${logs.length - 10} older request(s)`)
+}
+
 /** A finding for a timestamp that is missing, impossible or in the future. */
 function badStamp(text) {
   if (/no clock|time not available/i.test(text)) return null
@@ -300,11 +466,11 @@ function check() {
   }
   report(`links work (${living.length} pages)`, links)
 
-  const history = /\b(no longer|not|never|removed|replaced|dropped|instead|was|were|formerly|earlier|superseded|reversed|rejected|out of scope)\b|ADR-\d/i
+  const past = /\b(no longer|not|never|removed|replaced|dropped|instead|was|were|formerly|earlier|superseded|reversed|rejected|out of scope)\b|ADR-\d/i
   const retired = config().retired
   const current = living.filter((p) => !/[\\/](06-Decisions|08-Logs|\d\d-Project-Documents)[\\/]/.test(p))
   report('nothing retired is described as current', current.flatMap((p) => prose(read(p)).flatMap((line, i) =>
-    history.test(line) ? [] : retired.filter((r) => new RegExp(r.pattern, 'i').test(line)).map((r) => `${rel(p)}:${i + 1}: ${r.what}`))))
+    past.test(line) ? [] : retired.filter((r) => new RegExp(r.pattern, 'i').test(line)).map((r) => `${rel(p)}:${i + 1}: ${r.what}`))))
   report('setup is finished', [
     ...(existsSync(join(ROOT, 'SETUP.md')) ? ['SETUP.md is still here. Finish its steps, then run "kb finish".'] : []),
     ...[agents, claude].filter((p) => existsSync(p) && SETUP_LINE.test(read(p))).map((p) => `${rel(p)} still has the "Setup check" line. Run "kb finish".`),
@@ -316,6 +482,9 @@ function check() {
 
   const unfilled = living.filter((p) => !p.startsWith(TEMPLATES) && /^> To fill:|\| To fill \||\(not filled in yet\)/m.test(prose(read(p)).join('\n')))
   if (unfilled.length) notes.push(`${unfilled.length} page(s) are not filled in yet${unfilled.length > 15 ? '' : `: ${unfilled.map((p) => basename(p, '.md') === 'README' ? basename(dirname(p)) : basename(p, '.md')).join(', ')}`}.`)
+
+  const stale = stalePages()
+  if (stale.length) notes.push([`${stale.length} page(s) are older than the work they describe. Compare each with the work, correct it, then update "Last checked".`, ...stale.slice(0, 15), ...(stale.length > 15 ? [`... and ${stale.length - 15} more`] : [])].join('\n      '))
 
   for (const r of results) {
     console.log(`${r.bad.length ? 'FAIL' : 'PASS'}  ${r.name}`)
@@ -354,6 +523,8 @@ const marker = (id) => join(tmpdir(), `kb-request-${String(id ?? 'none').replace
 
 const commands = {
   now: () => console.log(clock().stamp),
+  where,
+  why: (words) => why(words.join(' ').trim()),
   version: () => console.log(`Where Were We ${VERSION}\n${TEMPLATE_URL}`),
   log(words) {
     const topic = slug(words.join(' ')).toLowerCase()
@@ -394,6 +565,14 @@ const commands = {
   },
 
   // Claude Code reminders, set in .claude/settings.json.
+  /** Gives a new session the screen of "kb where". It stays silent on any problem, because work can start without it. */
+  'hook-start'() {
+    if (existsSync(join(ROOT, 'SETUP.md'))) return
+    try {
+      console.log('Where this project was left, from "kb where":\n')
+      where()
+    } catch {}
+  },
   'hook-request'() {
     writeFileSync(marker(hookInput().session_id), JSON.stringify(snapshot()))
     if (existsSync(join(ROOT, 'SETUP.md'))) console.log('This knowledge base is not set up yet. Before any other task, tell the owner and finish SETUP.md. If the owner is changing the template itself, go on without it.')
@@ -505,6 +684,8 @@ const commands = {
   help() {
     console.log(`kb <command>
 
+  where             Where were we? The last requests, decisions, open items and old pages on one screen
+  why path          The decisions and requests behind a file or folder
   now               Print the real timestamp
   log short-topic   Create a session log
   adr Short title   Create the next decision record

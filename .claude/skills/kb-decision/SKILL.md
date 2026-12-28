@@ -23,7 +23,7 @@ description: Record, change or reverse a project decision, or remove a feature. 
 
 ## Removing a feature
 
-1. Write down the last commit that has it, so that the removal can be undone.
+1. Write down the last commit that has it, so that the removal can be undone. Run `kb why` on its main files, to find what else they were kept for.
 2. List everything that belongs to it: screens, routes, code, tests, sample data, settings, permissions, diagrams, screenshots, help text and links from other places. Ask what should happen to existing data.
 3. Remove it completely. An old address shows the ordinary "not found" page, not an empty one.
 4. Do not edit released migrations; add a new one. Keep old records and history readable.

@@ -7,7 +7,7 @@ description: Write a prompt that another agent or a later session can run withou
 
 Start from `07-AI-Agents/Templates/Prompt.md`. The reader has the repository and nothing else.
 
-- Read the live files first, and quote exact paths, names and numbers from them. State the branch and commit you read.
+- Run `kb where` first, and check what it says against the live files. Read those files, and quote exact paths, names and numbers from them. State the branch and commit you read.
 - Put in every answer the owner already gave. List what is still open, and tell the agent to ask it first.
 - Say what must not change, and whether committing, pushing and merging are allowed. When the owner has not said, they are not.
 - Split large work into numbered parts that can run one at a time, each with its own check. Put foundations first, and name what each part needs from the one before.

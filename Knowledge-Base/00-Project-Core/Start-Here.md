@@ -18,6 +18,8 @@
 | What to build next | [Development phases](../04-Development/Development-Phases.md) |
 | How we know it works | [Test strategy](../05-Testing/Test-Strategy.md) |
 | How to run it | [Environment setup](../04-Development/Environment-Setup.md) and [Commands](../04-Development/Commands.md) |
+| Where we left off | Run `kb where` |
+| Why a file is the way it is | Run `kb why <path>` |
 | What is open | [Issues and TODOs](../08-Logs/Issues-and-TODOs.md) |
 | What changed lately | [Changelog](../08-Logs/Changelog.md) |
 | How the owner likes things done | [Owner preferences](../07-AI-Agents/Owner-Preferences.md) |
@@ -58,4 +60,5 @@ Update these in the **same change**, not later.
 | A client is added, paused or ended | [Client index](../../optional-folders/Clients/Client-Index.md), the client's log, Changelog |
 | A skill is added or changed | [Skills setup](../07-AI-Agents/Skills-Setup.md) |
 | `AGENTS.md` changes | `kb sync-agents`, which copies it to `CLAUDE.md` |
+| `kb check` says a page is older than the work | That page, then its "Last checked" date |
 | Any of these | `kb check`, and fix what it reports |
