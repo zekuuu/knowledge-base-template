@@ -26,13 +26,31 @@
     ]
   },
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/Knowledge-Base/07-AI-Agents/tools/kb.mjs",
+              "hook-start"
+            ]
+          }
+        ]
+      }
+    ],
     "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/Knowledge-Base/07-AI-Agents/tools/kb.mjs", "hook-request"]
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/Knowledge-Base/07-AI-Agents/tools/kb.mjs",
+              "hook-request"
+            ]
           }
         ]
       }
@@ -43,7 +61,10 @@
           {
             "type": "command",
             "command": "node",
-            "args": ["${CLAUDE_PROJECT_DIR}/Knowledge-Base/07-AI-Agents/tools/kb.mjs", "hook-finish"]
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/Knowledge-Base/07-AI-Agents/tools/kb.mjs",
+              "hook-finish"
+            ]
           }
         ]
       }

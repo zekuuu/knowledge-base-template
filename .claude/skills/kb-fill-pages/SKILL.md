@@ -15,7 +15,7 @@ description: Fill in empty knowledge base pages from a complete source. Use when
 4. Label it: `STATED` with the document and section, or `VERIFIED` with the file that proves it. Write no assumptions.
 5. In a table, replace the sample row, and write `To fill` in a cell the source does not cover. A requirement is `Approved` only if the source or the owner says so. Otherwise it is `Proposed`.
 6. Say each fact on one page and link to it from the others.
-7. On each page you filled in, remove "(not filled in yet)" and put the real time in "Last checked". Leave the other pages as they are.
+7. On each page you filled in, remove "(not filled in yet)" and put the real time in "Last checked". Where the page describes code, name the main files in code marks, or add a `**Covers:**` line with folders, so that `kb check` can tell when the page is older than the work. Leave the other pages as they are.
 8. List the source and where it is kept, in `Canonical-Documents.md` if it says what the project must do, otherwise in `External-References.md`. Do not copy it into the repository unless the owner asks. Leave out personal data and secrets.
 
 ## Where things go

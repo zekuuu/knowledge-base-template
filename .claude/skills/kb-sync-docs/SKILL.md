@@ -9,7 +9,7 @@ Documents only. If the work itself looks wrong, log it; do not fix it here. Comm
 
 1. **Find the starting point.** Read the last sync notes in `08-Logs/Sync-*/`, or the last commit that changed the knowledge base. Fetch, then list branches with work that is not on `main`. If there are uncommitted changes, say what you will compare against.
 2. **List what changed** since then: `git log` and `git diff --stat`, new decisions, new changelog rows.
-3. **Run** `kb refresh` and `kb check`.
+3. **Run** `kb refresh` and `kb check`. Start with the pages it lists as older than the work.
 4. **Compare both ways.** For each page: is every statement still true? For each change: is it described somewhere? Read the work itself, not another page, as evidence.
 5. **Copy `Templates/Sync-Notes.md`** to `08-Logs/Sync-YYYY-MM-DD/NOTES.md` and fill in the differences as you go, each with its evidence.
 6. **Fix the page** where the work clearly follows a decision. Where the page and the work disagree and no decision settles it, ask.
