@@ -10,7 +10,7 @@ import { parseArgs } from 'node:util'
 
 /** The version of the template that this file came from, and where to find newer ones. */
 const VERSION = '0.1.0'
-const TEMPLATE_URL = 'https://github.com/zekuuu/knowledge-base-template'
+const TEMPLATE_URL = 'https://github.com/zekuuu/where-were-we'
 
 /** The line at the top of AGENTS.md and CLAUDE.md that stops work until setup is finished. */
 const SETUP_LINE = /^> \*\*Setup check, before anything else:\*\*.*\n\n?/m
@@ -354,7 +354,7 @@ const marker = (id) => join(tmpdir(), `kb-request-${String(id ?? 'none').replace
 
 const commands = {
   now: () => console.log(clock().stamp),
-  version: () => console.log(`Knowledge Base Template ${VERSION}\n${TEMPLATE_URL}`),
+  version: () => console.log(`Where Were We ${VERSION}\n${TEMPLATE_URL}`),
   log(words) {
     const topic = slug(words.join(' ')).toLowerCase()
     if (!topic) throw new Error('Give a short topic, for example: kb log fix-login-error')
@@ -488,13 +488,13 @@ const commands = {
     const own = ['AGENTS.md', 'CLAUDE.md', '.claude/settings.json'].map((p) => join(ROOT, p))
     for (const p of [...walk(target), ...own.filter(existsSync)]) write(p, fill(read(p)))
     const readme = join(ROOT, 'README.md')
-    const fresh = existsSync(readme) && /^# Knowledge Base Template$/m.test(read(readme))
+    const fresh = existsSync(readme) && /^# Where Were We$/m.test(read(readme))
     if (fresh || !existsSync(readme)) writeFileSync(readme, read(at('07-AI-Agents', 'Templates', 'Project-README.md')))
     // Pictures for the template's own README.
     rmSync(join(ROOT, 'template-assets'), { recursive: true, force: true })
     // The template's changelog lists changes to the template, not to the project.
     const changes = join(ROOT, 'CHANGELOG.md')
-    if (fresh && existsSync(changes) && read(changes).includes('changes to the Knowledge Base Template')) rmSync(changes)
+    if (fresh && existsSync(changes) && read(changes).includes('changes to Where Were We')) rmSync(changes)
     // The template's license must not become the license of the project. A license the owner already wrote stays.
     const license = join(ROOT, 'LICENSE')
     if (fresh && existsSync(license) && read(license).startsWith('MIT No Attribution')) rmSync(license)

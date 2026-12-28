@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the Knowledge Base Template. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
+All notable changes to Where Were We, the knowledge base template. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org).
 
 Under "To update", each version says what an existing project has to do. The steps are in the `07-AI-Agents` README of every project.
 
@@ -23,4 +23,4 @@ First numbered version. The template was first published on December 26, 2026, w
 
 A project made before December 27, 2026 has no `kb version`. Treat it as older than 0.1.0, and follow "Updating from the template" in this version's `Knowledge-Base/07-AI-Agents/README.md`.
 
-[0.1.0]: https://github.com/zekuuu/knowledge-base-template/releases/tag/v0.1.0
+[0.1.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.1.0
