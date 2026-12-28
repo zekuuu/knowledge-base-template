@@ -5,7 +5,8 @@
 ### You explained it yesterday. Your AI agent forgot it today.
 
 So you explain it again. And it undoes the thing you already decided. Again.<br>
-<b>Where Were We</b> is a knowledge base template that gives your repo a memory. Your agent reads what was decided before it works, and writes down what it did after.<br>
+<b>Where Were We</b> is a knowledge base template that gives your repo one memory for all your AI agents.<br>
+Claude Code, Codex, Cursor, Copilot: they all read what was decided, and write down what they did.<br>
 You can read it all too, in Obsidian or on GitHub.
 
 [![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
@@ -14,7 +15,7 @@ You can read it all too, in Obsidian or on GitHub.
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-[**Quick start: one prompt**](#quick-start) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
+[**Quick start: one prompt**](#quick-start) · [Works with your agents](#one-memory-for-all-your-agents) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -28,6 +29,7 @@ You can read it all too, in Obsidian or on GitHub.
 ## Sound familiar?
 
 - You start every session by explaining the same project.
+- You hit the limit in one agent, opened another, and had to explain everything from zero.
 - It says "You're absolutely right!", fixes it, and does the same thing again tomorrow.
 - It removed the odd-looking line you kept on purpose. The reason was in a chat you closed.
 - You asked for one change. It made eleven, and told you about three.
@@ -42,6 +44,7 @@ You are not bad at prompting. The reasons were never written down where the next
 |---|---|
 | A new session starts without yesterday's conversation | The agent reads your rules, decisions and recent changes first |
 | It guesses, and you find out later | It asks first, with options and a recommendation. What nobody knows stays marked as unknown |
+| Another agent means starting over | Every agent reads the same files, so the next one goes on from there |
 | An old decision gets undone by accident | Decisions have a record with the reason, and the agent checks it before it touches anything |
 | "Why did we do it this way?" | The agent logs every change, with your request in your own words |
 | "I already told you, no dark mode" | Say a preference once. It is written down and applies from then on |
@@ -54,6 +57,33 @@ You are not bad at prompting. The reasons were never written down where the next
 - **Students** with a thesis or capstone, who have to explain every decision to a panel.
 - **Anyone who runs work with AI agents**, also when it is not code: a shop, a service, research, content.
 
+## One memory for all your agents
+
+Start in Claude Code, go on in Codex, finish in Cursor. Hit your limit halfway? Open the next agent and ask: **"Where were we?"**
+
+```mermaid
+flowchart LR
+    A[Claude Code] <--> K[("Your repo:<br>rules, decisions,<br>logs, open issues")]
+    B[Codex] <--> K
+    K <--> C[Cursor]
+    K <--> D[Copilot<br>and others]
+```
+
+- **Switch any time.** The memory is plain Markdown in your repo, not inside one tool or one account.
+- **See who did what.** Every log names the agent, your request, and what it checked.
+- **Use more than one at once.** Each session writes its own log, and the rules tell agents to leave alone the files another session is changing.
+- **Nothing to move if you leave.** Cancel one agent, and your project's memory stays where it is.
+
+| Agent | Reads the rules | Uses the skills | Logging reminder |
+|---|---|---|---|
+| **Claude Code** | By itself | By itself | Yes |
+| **GitHub Copilot** | By itself | By itself | No |
+| **Codex, Cursor, Windsurf, Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
+| **Gemini CLI** | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | When the rules say so | No |
+| **Any other agent** that can open your files | Say "Read AGENTS.md first" | When the rules say so | No |
+
+Taken from each tool's own documentation or the AGENTS.md list in December 2026.
+
 ## Quick start
 
 Open your project in your AI agent, new or existing, and paste this:
@@ -64,7 +94,7 @@ Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, a
 
 There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell.
 
-**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
+**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Cursor. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
 
 **Keep the repository private,** because the logs quote your prompts word for word.
 
@@ -103,14 +133,14 @@ You can fill in the empty pages later. Give your agent the document and say "fil
 
 ## How it works
 
-One session leaves behind what the next one needs:
+One session leaves behind what the next one needs, even when the next one is a different agent:
 
 ```mermaid
 sequenceDiagram
     actor You
-    participant A as Monday's agent
+    participant A as Claude Code, Monday
     participant K as Knowledge base
-    participant B as Tuesday's agent
+    participant B as Codex, Tuesday
     You->>A: "Drop dark mode"
     A->>K: Decision, log and changelog row
     Note over A: Session ends, and the agent forgets
@@ -201,14 +231,6 @@ my-project/
 
 </details>
 
-### Which agents it works with
-
-| Agent | Rules | Skills | Logging reminder |
-|---|---|---|---|
-| Claude Code | `CLAUDE.md`, loaded by itself | Loaded by itself | Yes |
-| Agents that read [`AGENTS.md`](https://agents.md), such as Codex, Cursor and GitHub Copilot | `AGENTS.md`, loaded by itself | Opened when the rules point to them | No |
-| Any other agent or chat | Ask it to read `AGENTS.md` first | Opened when the rules point to them | No |
-
 ## The kb tool
 
 One file, no packages to install. After setup, run it from the root of your project:
@@ -257,6 +279,13 @@ in the 07-AI-Agents README, and keep my pages, logs and rules.
 <summary><b>I already have a CLAUDE.md. Why would I need this?</b></summary>
 
 One file holds rules well. It does not hold what you decided in October, why, what changed since, or what is still open. This adds those, with a place for each and a command that checks them. Your own rules are merged in, not replaced.
+
+</details>
+
+<details>
+<summary><b>Can several agents work on the same project at the same time?</b></summary>
+
+Yes, with some care. They share what is written down, but they do not see each other work live. Give each one its own part, and its own Git branch or worktree when they change the same area. The rules tell them to keep changes they did not make.
 
 </details>
 
