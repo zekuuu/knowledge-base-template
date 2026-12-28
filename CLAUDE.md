@@ -26,7 +26,7 @@ You are working on **{{PROJECT_NAME}}**. This file is the entry point for every 
    - Start every edit from the live version of the file and change only what you meant to change.
    - Files that hold progress or shared state are owned by the live repository: checklists, `Changelog.md`, `Issues-and-TODOs.md`, `Issues-Done-Archive.md`, `Facts-Sheet.md`, `Owner-Preferences.md` and `.claude/skills/`. **Merge into them. Never regenerate them from memory or replace them from an export.** The marked automatic blocks, which `kb` rewrites, are the only exception.
    - `08-Logs/Agent-Sessions/` is append-only: add new files, and never edit a log from an earlier request.
-1. Read `Knowledge-Base/00-Project-Core/Overview.md` and `Facts-Sheet.md`.
+1. Run `kb where`, unless its screen is already in this session. It shows the last requests, latest decisions, open items and old pages on one screen. When the owner asks "Where were we?", run it and answer from it. Then read `Knowledge-Base/00-Project-Core/Overview.md` and `Facts-Sheet.md`.
 2. Read `Knowledge-Base/07-AI-Agents/Owner-Preferences.md`. These are standing instructions and apply to every task.
 3. Read the documents for the area you are about to change. `Knowledge-Base/README.md` lists the folders this project has. Start with that folder's `README.md`. If a part you need still says `To fill` or "not filled in yet", look in the setup log for what the owner already said, and ask for the rest now. The `kb-fill-pages` skill says how. Never expand a short idea into pages on your own.
 4. Check `Knowledge-Base/06-Decisions/ADR-Index.md`, then open every decision that touches the task.
@@ -69,6 +69,7 @@ Do this read-through **once per continuous session**, not before every small ste
 ### Edits
 
 - Edit surgically: change the lines that changed, not the whole file.
+- Before you remove or rewrite something that looks odd or unused, run `kb why <path>`. It shows the decisions and requests behind that file. If it shows nothing, ask.
 - Say each fact in one place and link to it from everywhere else.
 - Numbers come from their one home, usually `Facts-Sheet.md`. If a document disagrees with it, the document is wrong. Never copy a count from another document and never count by eye when a command can count.
 - Write documents in plain English, even when the request is in another language. Quote the request in its original words.
@@ -121,7 +122,7 @@ Every session log, changelog row, decision, issue and "Last checked" line carrie
 
 - Never estimate, round, copy an old time or leave a placeholder.
 - If you truly have no clock, write that in the entry. An honest gap is fine. An invented time is not.
-- Change a "Last checked" date only after you really compared that page with the work.
+- Change a "Last checked" date only after you really compared that page with the work. `kb check` lists the pages whose files changed after it.
 
 ## After you finish
 
@@ -152,7 +153,7 @@ Task:
 Status: Completed / Partial / Blocked / Cancelled
 Branch and commit: (where the work is, and whether it is committed)
 Prompt/Request: (the requester's own words, with follow-ups in order)
-Files Modified:
+Files Modified: (paths from the root of the repository, so that `kb why` finds them)
 Changes Made:
 Reason:
 Testing Performed: (commands and exact results, or what was not run and why)
