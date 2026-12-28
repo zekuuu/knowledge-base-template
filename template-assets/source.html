@@ -2,12 +2,12 @@
 <!--
   Source of the pictures in README.md. Setup deletes this folder from a project.
   Open in a browser with ?view=compare, check or social. Add &theme=dark or &narrow=1 for the other versions.
-  Take the picture of the #shot element at double size.
+  Take the picture of the #shot element at double size, and of the social one at normal size.
 -->
 <html lang="en">
 <meta charset="utf-8">
 <title>README pictures</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=block" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Jersey+10&display=block" rel="stylesheet">
 <style>
   :root { --page: #fff; --panel: #fff; --line: #d5dbe1; --text: #1b232c; --soft: #59636e; --you: #eef1f4; --good: #0b6b63; --good-bg: #e4f3f1; --bad: #a83a28; --bad-bg: #fbece8; }
   [data-theme=dark] { --page: #0d1117; --panel: #131a22; --line: #313b47; --text: #e8edf2; --soft: #9ba7b4; --you: #212a35; --good: #5fd0c2; --good-bg: #12312f; --bad: #ff9b87; --bad-bg: #3a1f1b; }
@@ -37,11 +37,14 @@
   .terminal { display: block !important; background: #10161d; color: #d7dee6; padding: 26px 30px; font: 400 18px/1.62 'IBM Plex Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
   .terminal .p { color: #7fcfae; } .terminal .f { color: #ff9b87; font-weight: 600; } .terminal .n { color: #8fb8e8; } .terminal .d { color: #97a3b0; }
 
-  .social { display: grid !important; width: 1280px; height: 640px; padding: 72px 80px; background: #0d1117; color: #e8edf2; grid-template-rows: auto 1fr auto; }
-  .social h1 { font-size: 78px; line-height: 1.08; font-weight: 700; letter-spacing: -.02em; max-width: 1040px; }
-  .social p { font-size: 31px; color: #a9b5c1; max-width: 960px; align-self: center; line-height: 1.4; }
-  .social footer { display: flex; justify-content: space-between; align-items: baseline; font-size: 26px; border-top: 1.5px solid #313b47; padding-top: 28px; }
-  .social footer b { color: #5fd0c2; font-weight: 600; } .social footer span { color: #a9b5c1; }
+  .social { display: block !important; position: relative; width: 1280px; height: 640px; background: url(campfire.png) 0 0 / 100% 100%; image-rendering: pixelated; color: #fff; white-space: nowrap; }
+  .social > * { position: absolute; font: 400 52px/1 'Jersey 10', sans-serif; }
+  .social h1 { left: 52px; top: 36px; font-size: 148px; color: #ffd34d; text-shadow: 0 8px 0 #7a3b12; }
+  .social .new { left: 104px; top: 214px; font-size: 62px; color: #7f8bbd; }
+  .social .continue { left: 104px; top: 276px; font-size: 78px; }
+  .social .save { left: 106px; top: 356px; font-size: 42px; color: #b9c3ea; }
+  .social svg { left: 56px; top: 292px; }
+  .social footer { left: 56px; bottom: 30px; }
 </style>
 <div id="shot">
   <section data-view="compare">
@@ -71,9 +74,12 @@
   </section>
   <section data-view="check"></section>
   <section data-view="social">
-    <h1>You explained it yesterday. Your AI agent forgot it today.</h1>
-    <p>One memory for all your AI agents: the rules, decisions and history they read before they work.</p>
-    <footer><b>Where Were We</b><span>Claude Code · Codex · Cursor · Copilot</span></footer>
+    <h1>WHERE WERE WE</h1>
+    <div class="new">New chat</div>
+    <div class="continue">Continue</div>
+    <div class="save">Day 214. No dark mode.</div>
+    <svg width="32" height="48" viewBox="0 0 8 12" shape-rendering="crispEdges" fill="#ffd34d"><path d="M0 0h2v2h2v2h2v4h-2v2h-2v2h-2z"/></svg>
+    <footer>One memory for<br>all your AI agents</footer>
   </section>
 </div>
 <script>
