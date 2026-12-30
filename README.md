@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="template-assets/brain.png">
-  <img alt="Pixel art. Loose stars above a campfire link up into a graph shaped like a brain. Then a gold path runs through it: Start here, Decisions, No dark mode, The reason. Around the fire sit four robots with the logos of Claude, Codex, Cursor and Copilot." src="template-assets/brain.gif">
+  <img alt="Pixel art. Loose stars above a campfire link up into a graph shaped like a brain. Then a gold path runs through it: Start here, Decisions, No dark mode, The reason. Around the fire sit four robots with the names and logos of Claude, Codex, Grok Build and Copilot." src="template-assets/brain.gif">
 </picture>
 
 # Where Were We
@@ -13,7 +13,7 @@ Claude Code remembers in one place. Codex remembers in another. Neither can tell
 <b>Where Were We</b> gives your repo one memory for all of them: an Obsidian vault of linked pages.<br>
 Your agents follow the links to the context they need. You can open the same memory and see it as a graph.
 
-<img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Cursor, now Grok Build &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
+<img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Grok Build, was Cursor &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
 
 [![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
