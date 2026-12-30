@@ -1,41 +1,80 @@
 {
+  "search": "-path:Templates",
   "showOrphans": true,
-  "hideUnresolved": false,
+  "hideUnresolved": true,
   "colorGroups": [
     {
       "query": "path:00-Project-Core",
       "color": {
         "a": 1,
-        "rgb": 3108827
+        "rgb": 5231029
+      }
+    },
+    {
+      "query": "path:01-Requirements",
+      "color": {
+        "a": 1,
+        "rgb": 8368383
+      }
+    },
+    {
+      "query": "path:02-Architecture",
+      "color": {
+        "a": 1,
+        "rgb": 5934320
+      }
+    },
+    {
+      "query": "path:03-Design",
+      "color": {
+        "a": 1,
+        "rgb": 16752324
+      }
+    },
+    {
+      "query": "path:04-Development",
+      "color": {
+        "a": 1,
+        "rgb": 7327976
+      }
+    },
+    {
+      "query": "path:05-Testing",
+      "color": {
+        "a": 1,
+        "rgb": 9429130
       }
     },
     {
       "query": "path:06-Decisions",
       "color": {
         "a": 1,
-        "rgb": 14256671
-      }
-    },
-    {
-      "query": "path:08-Logs",
-      "color": {
-        "a": 1,
-        "rgb": 9080728
+        "rgb": 16765773
       }
     },
     {
       "query": "path:07-AI-Agents",
       "color": {
         "a": 1,
-        "rgb": 8018896
+        "rgb": 11832575
+      }
+    },
+    {
+      "query": "path:08-Logs",
+      "color": {
+        "a": 1,
+        "rgb": 10135256
       }
     },
     {
       "query": "path:09-References",
       "color": {
         "a": 1,
-        "rgb": 2792847
+        "rgb": 15769728
       }
     }
-  ]
+  ],
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 1,
+  "textFadeMultiplier": -0.3
 }
