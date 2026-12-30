@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 /** The version of the template that this file came from, and where to find newer ones. */
-const VERSION = '1.0.1'
+const VERSION = '1.0.2'
 const TEMPLATE_URL = 'https://github.com/zekuuu/where-were-we'
 
 /** The line at the top of AGENTS.md and CLAUDE.md that stops work until setup is finished. */

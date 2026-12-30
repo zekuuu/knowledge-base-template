@@ -6,10 +6,21 @@ Under "To update", each version says what an existing project has to do. The ste
 
 ## [Unreleased]
 
+## [1.0.2] - 2026-12-31
+
+### Changed
+
+- Clarified that credit is optional for template reuse and excluded the publication materials in `template-assets/` from MIT-0.
+- Added video, audio and logo credits to the publication notice.
+
 ### Added
 
 - A logo: a W made of linked stars. The white star is where you left off. The files are in `template-assets/logo/`.
 - The showcase videos, in `template-assets/videos/`. Setup does not copy them into a project.
+
+### To update
+
+Existing projects need no changes. Setup removes the template's publication materials and license.
 
 ## [1.0.1] - 2026-12-30
 
@@ -101,6 +112,7 @@ First numbered version. The template was first published on December 26, 2026, w
 
 A project made before December 27, 2026 has no `kb version`. Treat it as older than 0.1.0, and follow "Updating from the template" in this version's `Knowledge-Base/07-AI-Agents/README.md`.
 
+[1.0.2]: https://github.com/zekuuu/where-were-we/releases/tag/v1.0.2
 [1.0.1]: https://github.com/zekuuu/where-were-we/releases/tag/v1.0.1
 [1.0.0]: https://github.com/zekuuu/where-were-we/releases/tag/v1.0.0
 [0.3.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.3.0
