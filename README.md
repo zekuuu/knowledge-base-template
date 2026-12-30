@@ -5,6 +5,10 @@
   <img alt="Pixel art. Loose stars above a campfire link up into a graph shaped like a brain. Then a gold path runs through it: Start here, Decisions, No dark mode, The reason. Around the fire sit four robots with the names and logos of Claude, Codex, Grok Build and Copilot." src="template-assets/brain.gif">
 </picture>
 
+<br>
+
+<img src="template-assets/logo/logo.svg" width="96" height="96" alt="Logo: a W made of linked stars. The last star is white.">
+
 # Where Were We
 
 ### Your AI agents have memory. Your project doesn't.
@@ -517,7 +521,7 @@ Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/wher
 - **Leave the markers.** Setup fills in `{{PROJECT_NAME}}`, `{{OWNER}}` and `{{NOW}}`.
 - **Link to optional folders from tables only**, through `optional-folders/`. Setup corrects those links, and removes the rows of folders that were not added.
 - **Defaults** are in `Knowledge-Base/07-AI-Agents/kb.config.json` and `Owner-Preferences.md`.
-- **Pictures** in this README are in `template-assets/`. The comparison, the `kb check` picture and the preview picture come from its `source.html`. The brain is drawn from the links of the invented to-do app, and so is the Obsidian screenshot. Setup deletes that folder from projects.
+- **Pictures** in this README are in `template-assets/`. The comparison, the `kb check` picture and the preview picture come from its `source.html`. The brain is drawn from the links of the invented to-do app, and so is the Obsidian screenshot. The logo is in `template-assets/logo/`, and the showcase videos are in `template-assets/videos/`. Setup deletes that folder from projects.
 - **For a release,** change `VERSION` in `kb.mjs`, add its entry to `CHANGELOG.md`, and tag the commit `vX.Y.Z`. In a copy of your own, change `TEMPLATE_URL` in `kb.mjs` too.
 
 ## License
