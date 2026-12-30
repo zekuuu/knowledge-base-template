@@ -9,6 +9,7 @@ Under "To update", each version says what an existing project has to do. The ste
 ### Added
 
 - A logo: a W made of linked stars. The white star is where you left off. The files are in `template-assets/logo/`.
+- The showcase videos, in `template-assets/videos/`. Setup does not copy them into a project.
 
 ## [1.0.1] - 2026-12-30
 
