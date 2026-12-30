@@ -4,6 +4,13 @@ All notable changes to Where Were We, the knowledge base template. The format fo
 
 Under "To update", each version says what an existing project has to do. The steps are in the `07-AI-Agents` README of every project.
 
+## [Unreleased]
+
+### Added
+
+- A logo: a W made of linked stars. The white star is where you left off. The files are in `template-assets/logo/`.
+- The showcase videos, in `template-assets/videos/`. Setup does not copy them into a project.
+
 ## [1.0.1] - 2026-12-30
 
 Only the README and its pictures changed.
