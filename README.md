@@ -20,7 +20,7 @@ Your agents follow the links to the context they need. You can open the same mem
 <img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Grok Build, was Cursor &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
 
 [![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
-[![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
+[![Template license: MIT-0](https://img.shields.io/badge/template-MIT--0-blue)](LICENSE)
 [![Node.js 20 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020-339933?logo=nodedotjs&logoColor=white)](https://nodejs.org)
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
@@ -526,9 +526,11 @@ Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/wher
 
 ## License
 
-[MIT No Attribution](LICENSE). Use it for anything, public or private, with no credit needed. Setup deletes this license, and your project gets its own.
+You can reuse the template under [MIT No Attribution](LICENSE) for public or private projects. Giving credit is optional. Setup deletes this license, and your project gets its own.
 
-The names and logos of Claude, Codex, Cursor, Grok Build, GitHub Copilot and Obsidian belong to their owners. They show what this works with. This project is not affiliated with or endorsed by them.
+The license excludes everything in [template-assets/](template-assets/NOTICE.md), including the artwork, logo, screenshots, animations, videos and image source. Please ask Zean Kurt Balboa for permission before reusing his publication materials.
+
+Zean Kurt Balboa wrote the prompts and produced the videos and audio with Claude. See the [production and logo credits](template-assets/NOTICE.md#video-and-audio-credits). The third-party brands shown here do not sponsor or endorse this project.
 
 <div align="center">
 <br>
