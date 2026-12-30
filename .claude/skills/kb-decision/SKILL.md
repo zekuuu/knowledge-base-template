@@ -7,7 +7,7 @@ description: Record, change or reverse a project decision, or remove a feature. 
 
 ## Before writing
 
-1. Search `06-Decisions/` for the topic. If a decision already covers it, say which one and what would change, and ask before reversing it. If the request clearly reverses it, confirm that the reversal is meant.
+1. Run `kb find` with the topic, and read the decisions it lists. If a decision already covers it, say which one and what would change, and ask before reversing it. If the request clearly reverses it, confirm that the reversal is meant.
 2. Ask what is still open, with options and a recommendation.
 
 ## Write it

@@ -13,7 +13,7 @@ Claude Code remembers in one place. Codex remembers in another. Neither can tell
 <b>Where Were We</b> gives your repo one memory for all of them: an Obsidian vault of linked pages.<br>
 Your agents follow the links to the context they need. You can open the same memory and see it as a graph.
 
-<img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Cursor &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
+<img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Cursor, now Grok Build &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
 
 [![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
@@ -114,14 +114,14 @@ To start, choose **Open folder as vault** and pick your `<Project>-Knowledge-Bas
 
 ## One memory for all your agents
 
-Start in Claude Code, go on in Codex, finish in Cursor. Hit your limit halfway? Open the next agent and ask: **"Where were we?"**
+Start in Claude Code, go on in Codex, finish in Grok Build. Hit your limit halfway? Open the next agent and ask: **"Where were we?"**
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#283257', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7f8bbd', 'lineColor': '#7f8bbd', 'edgeLabelBackground': '#283257', 'tertiaryTextColor': '#ffffff'}}}%%
 flowchart LR
     A[Claude Code] <--> K[("Your repo:<br>rules, decisions,<br>logs, open issues")]
     B[Codex] <--> K
-    K <--> C[Cursor]
+    K <--> C["Grok Build<br>(was Cursor)"]
     K <--> D[Copilot<br>and others]
 ```
 
@@ -135,8 +135,8 @@ flowchart LR
 | <img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> **Claude Code** | By itself | By itself | Yes |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> **GitHub Copilot** | By itself | By itself | No |
 | <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> **Codex** | By itself | When the rules say so | No |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> **Cursor** | By itself | When the rules say so | No |
-| **Windsurf, Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> **Grok Build**, Cursor until November 2026 | By itself | By itself | No |
+| **Devin Desktop** (was Windsurf), **Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
 | **Gemini CLI** | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | When the rules say so | No |
 | **Any other agent** that can open your files | Say "Read AGENTS.md first" | When the rules say so | No |
 
@@ -154,7 +154,7 @@ My App, Monday, December 28, 2026 — 13:01 PHT
 Branch main. Nothing uncommitted.
 
 LAST REQUESTS
-- Tuesday, December 22, 2026 — 14:32 PHT, Cursor: Add a settings page (Completed)
+- Tuesday, December 22, 2026 — 14:32 PHT, Grok Build: Add a settings page (Completed)
   Asked: "Add a settings page." Saved with the account
 - Saturday, December 19, 2026 — 16:40 PHT, Codex: Limit login attempts (Completed)
   Asked: "someone tried 400 passwords last night, stop that"
@@ -202,7 +202,7 @@ Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, a
 
 There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell.
 
-**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Cursor. You do not need Obsidian, but it [has its advantages](#obsidian-is-optional).
+**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Grok Build. You do not need Obsidian, but it [has its advantages](#obsidian-is-optional).
 
 **Keep the repository private,** because the logs quote your prompts word for word.
 
@@ -380,8 +380,6 @@ The template follows [Semantic Versioning](https://semver.org), and [CHANGELOG.m
 | **Minor** (1.0 to 1.1) | Something was added, and projects keep working as they are |
 | **Patch** (1.0.0 to 1.0.1) | Something was fixed or reworded |
 
-Before 1.0, a minor version may also need changes by hand. The changelog says so.
-
 **A project does not change when the template does.** To bring in a newer version, say this to your agent in that project:
 
 ```text
@@ -440,7 +438,7 @@ No. It does not start, control or connect agents. It is what they read before th
 
 [One did](https://iclr.cc/virtual/2026/10021142): they did not raise the share of tasks solved, and they cost over 20% more. Its advice is to write down only what is needed.
 
-That is a fair warning, and nobody has measured this template that way. What it promises is not a smarter agent. It is that you can find out later what was decided, by whom and why. `AGENTS.md` here is about 2,800 words, so remove the rules your project does not need.
+That is a fair warning, and nobody has measured this template that way. What it promises is not a smarter agent. It is that you can find out later what was decided, by whom and why. `AGENTS.md` here is about 2,900 words, so remove the rules your project does not need.
 
 </details>
 
@@ -523,7 +521,7 @@ Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/wher
 
 [MIT No Attribution](LICENSE). Use it for anything, public or private, with no credit needed. Setup deletes this license, and your project gets its own.
 
-The names and logos of Claude, Codex, Cursor, GitHub Copilot and Obsidian belong to their owners. They show what this works with. This project is not affiliated with or endorsed by them.
+The names and logos of Claude, Codex, Cursor, Grok Build, GitHub Copilot and Obsidian belong to their owners. They show what this works with. This project is not affiliated with or endorsed by them.
 
 <div align="center">
 <br>
