@@ -28,7 +28,7 @@ Your agents follow the links to the context they need. You can open the same mem
 **Open your project in your AI agent, new or existing, and paste this:**
 
 ```text
-Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, and keep my files.
+Set up https://github.com/zekuuu/where-were-we here. Follow its SETUP.md, keep my files.
 ```
 
 There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell. [See what happens next](#what-happens-during-setup).
