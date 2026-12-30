@@ -4,6 +4,27 @@ All notable changes to Where Were We, the knowledge base template. The format fo
 
 Under "To update", each version says what an existing project has to do. The steps are in the `07-AI-Agents` README of every project.
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- `kb find <words>` searches the pages and shows what each result is linked with.
+- `kb links <page>` shows what a page links to and what links to it, so an agent can follow the links instead of opening whole folders.
+- Session logs have a `Links` line. `kb link` fills it in with the decisions and pages the log is about, and `kb link old` adds it to older logs.
+- `kb check` lists pages that are not linked with any other page.
+- A section on what Obsidian adds when it is installed. It stays optional.
+- More colors in Obsidian's graph view, one for each required folder.
+
+### Changed
+
+- `kb refresh` also links new session logs.
+- The rules tell agents to search and follow links first, and to link every new page.
+- The README shows the knowledge base as linked memory, with the logos of the tools it works with.
+
+### To update
+
+Replace `tools/kb.mjs`, add the `Links:` line to `Templates/Session-Log.md`, and bring in the changes to `AGENTS.md`, `Start-Here.md`, the `07-AI-Agents` and `tools` READMEs, and `.obsidian/graph.json`. To link logs you already have, run `kb link old` once. It adds one line to each.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added
@@ -41,5 +62,6 @@ First numbered version. The template was first published on December 26, 2026, w
 
 A project made before December 27, 2026 has no `kb version`. Treat it as older than 0.1.0, and follow "Updating from the template" in this version's `Knowledge-Base/07-AI-Agents/README.md`.
 
+[0.3.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.3.0
 [0.2.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.2.0
 [0.1.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.1.0
