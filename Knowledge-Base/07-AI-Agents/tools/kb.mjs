@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 /** The version of the template that this file came from, and where to find newer ones. */
-const VERSION = '0.2.0'
+const VERSION = '0.3.0'
 const TEMPLATE_URL = 'https://github.com/zekuuu/where-were-we'
 
 /** The line at the top of AGENTS.md and CLAUDE.md that stops work until setup is finished. */
@@ -362,6 +362,134 @@ function why(input) {
   if (logs.length > 10) console.log(`\n... and ${logs.length - 10} older request(s)`)
 }
 
+// ---------- links between pages ----------
+
+/** What a page is called: its first heading or file name. A session log is called by its day and task. */
+function titleOf(p, text = read(p)) {
+  if (p.startsWith(SESSIONS) && basename(p) !== 'README.md') return `${basename(p).slice(0, 10)} ${clip(value(text, 'Task') || basename(p, '.md').slice(11).replace(/-/g, ' '), 80)}`
+  const heading = prose(text).join('\n').match(/^# (.+)$/m)?.[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').trim()
+  return clip(heading?.replace(/^ADR-(\d+):\s*/, 'ADR-$1 ') || basename(p, '.md').replace(/-/g, ' '), 90)
+}
+/** Every page of the knowledge base with the pages it links to and the pages that link to it. The same lines Obsidian draws in its graph view. */
+function pageGraph() {
+  const pages = new Map(walk(KB).filter((p) => !p.startsWith(TEMPLATES)).map((p) => [p, { p, text: read(p), to: new Set(), from: new Set() }]))
+  const names = new Map([...pages.keys()].map((p) => [basename(p, '.md').toLowerCase(), p]))
+  for (const page of pages.values()) {
+    const body = prose(page.text).join('\n')
+    const targets = [
+      ...[...body.matchAll(/\]\(\s*<?([^)\s>#]+)/g)].filter((m) => !/^[a-z][a-z0-9+.-]*:/i.test(m[1])).map((m) => (m[1].startsWith('/') ? join(ROOT, decoded(m[1])) : resolve(dirname(page.p), decoded(m[1])))),
+      ...[...body.matchAll(/\[\[([^\]|#]+)/g)].map((m) => names.get(basename(m[1].trim()).toLowerCase().replace(/\.md$/, ''))),
+    ]
+    for (const t of targets) {
+      if (t === page.p || !pages.has(t)) continue
+      page.to.add(t)
+      pages.get(t).from.add(page.p)
+    }
+  }
+  for (const page of pages.values()) page.title = titleOf(page.p, page.text)
+  return pages
+}
+/** Decisions first, then pages, then logs with the newest on top. */
+const byKind = (a, b) => {
+  const kind = (p) => (p.startsWith(SESSIONS) ? 2 : p.startsWith(ADRS) && /^ADR-\d/.test(basename(p)) ? 0 : 1)
+  return kind(a) - kind(b) || (kind(a) === 2 ? b.localeCompare(a) : a.localeCompare(b))
+}
+/** Lists of everything, which link to all pages of a kind and so say nothing about one of them. */
+const isList = (p) => /^(README|ADR-Index|Decisions-Summary|(.+-)?Changelog|Start-Here)\.md$/.test(basename(p))
+
+function find(input) {
+  const words = input.toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu) ?? []
+  if (!words.length) throw new Error('Give one or more words, for example: kb find dark mode')
+  const pages = pageGraph()
+  const starts = words.map((w) => new RegExp(`(?<![\\p{L}\\p{N}])${w}`, 'giu'))
+  const count = (text) => starts.map((re) => (text.match(re) ?? []).length)
+  const found = [...pages.values()].flatMap((page) => {
+    const inTitle = count(`${page.title} ${basename(page.p, '.md').replace(/-/g, ' ')}`).filter(Boolean).length
+    const inText = count(page.text)
+    const hits = inText.map((n, i) => n || (starts[i].test(page.title) ? 1 : 0)).filter(Boolean).length
+    starts.forEach((re) => (re.lastIndex = 0))
+    if (!hits) return []
+    const decision = page.p.startsWith(ADRS) && /^ADR-\d/.test(basename(page.p))
+    // Pages with every word come first. After that the title counts most, then a decision, then how often the words are used.
+    const score = hits * 100 + inTitle * 20 + (decision ? 15 : 0) + Math.min(10, inText.reduce((a, b) => a + b, 0)) - (isList(page.p) ? 40 : 0) - (/not filled in yet/.test(page.text) ? 10 : 0)
+    return [{ page, hits, score }]
+  }).sort((a, b) => b.score - a.score || byKind(a.page.p, b.page.p))
+  const best = found.filter((f) => f.hits === found[0].hits)
+  if (!best.length) {
+    console.log(`No page mentions "${clip(input, 80)}". Try fewer or other words.`)
+    return
+  }
+  console.log(`"${clip(input, 80)}": ${best.length} page(s)${best[0].hits < words.length ? `, none with all ${words.length} words` : ''}`)
+  for (const { page } of best.slice(0, 5)) {
+    // For a decision, say what was decided. For other pages, show the line that fits best.
+    const decided = page.p.startsWith(ADRS) && page.text.match(/^## Decision\s*\n([\s\S]*?)(?=^## |(?![\s\S]))/m)?.[1].trim()
+    const lines = prose(page.text).map((l) => l.replace(/^[\s>]+/, '').trim()).filter((l) => l && !/^#|^\|?\s*-+/.test(l) && !/^\**Links:/.test(l))
+    const line = decided ? [1, decided] : lines.map((l) => [count(l).filter(Boolean).length, l]).sort((a, b) => b[0] - a[0])[0]
+    console.log(`\n${page.title}\n  ${rel(page.p)}`)
+    if (line?.[0]) console.log(`  "${clip(line[1].replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*/g, ''), 200)}"`)
+    const near = [...new Set([...page.to, ...page.from])].filter((p) => !isList(p)).sort(byKind)
+    if (near.length) console.log(`  Linked with: ${near.slice(0, 6).map((p) => pages.get(p).title).join(' | ')}${near.length > 6 ? ` | ... and ${near.length - 6} more` : ''}`)
+  }
+  if (best.length > 5) console.log(`\n... and ${best.length - 5} more. Add a word to narrow it down.`)
+  console.log('\nTo follow the links of a page: kb links <page>')
+}
+
+function links(input) {
+  if (!input) throw new Error('Give a page, for example: kb links ADR-004')
+  const pages = pageGraph()
+  const all = [...pages.values()]
+  const here = [resolve(input), resolve(ROOT, input), resolve(KB, input)].find((p) => pages.has(p))
+  const number = input.match(/^ADR-?0*(\d+)$/i)?.[1]
+  const text = input.toLowerCase().replace(/\.md$/, '')
+  const name = (x) => basename(x.p, '.md').toLowerCase()
+  const match = here ? [pages.get(here)]
+    : number ? all.filter((x) => x.p.startsWith(ADRS) && +(basename(x.p).match(/^ADR-(\d+)-/)?.[1] ?? -1) === +number)
+    : [(x) => name(x) === text || x.title.toLowerCase() === text, (x) => name(x).includes(text.replace(/\s+/g, '-')) || x.title.toLowerCase().includes(text)].map((f) => all.filter(f)).find((m) => m.length) ?? []
+  if (!match.length) throw new Error(`No page is called "${input}". Search with "kb find ${input}".`)
+  if (match.length > 1) throw new Error(`"${input}" fits ${match.length} pages. Choose one:\n${match.slice(0, 10).map((x) => `  ${rel(x.p)}`).join('\n')}`)
+  const [page] = match
+  const show = (title, set) => {
+    const list = [...set].sort(byKind)
+    if (list.length) console.log(`\n${title} (${list.length})\n${list.slice(0, 20).map((p) => `- ${pages.get(p).title}: ${rel(p)}`).join('\n')}${list.length > 20 ? `\n- ... and ${list.length - 20} more` : ''}`)
+  }
+  console.log(`${page.title}\n${rel(page.p)}`)
+  show('LINKS TO', page.to)
+  show('LINKED FROM', page.from)
+  if (!page.to.size && !page.from.size) console.log('\nNo other page is linked with it. Link it from a page about the same subject.')
+}
+
+const LINKS_LINE = /^(\**Links:\**)[ \t]*(.*)$/m
+/** True when a log has the line and nobody filled it in yet. An agent can also have copied the hint from the format. */
+const unlinked = (text) => LINKS_LINE.test(text) && /^(\(.*)?$/.test(text.match(LINKS_LINE)[2].trim())
+/** The decisions and pages that a session log is about, as links. They come from what the log already says. */
+function linksOf(file, text, pages) {
+  const folder = `${rel(KB)}/`
+  const said = ['Task', 'Files Modified', 'Changes Made', 'Reason'].map((n) => value(text, n) ?? '').join('\n')
+  const numbers = new Set([...said.matchAll(/ADR-(\d+)/g)].map((m) => +m[1]))
+  const adrs = adrFiles().filter((f) => numbers.has(+f.match(/\d+/)[0])).map((f) => join(ADRS, f))
+  const changed = new Set((value(text, 'Files Modified') ?? '').split(/[\s,;`()]+/).map((t) => t.replace(/^\.\//, '').replace(/[.:]+$/, '')).filter((t) => /[./]/.test(t)))
+  const direct = [...changed].flatMap((t) => [join(ROOT, t), join(KB, t)]).filter((p) => pages.has(p))
+  // A page that names a changed file describes it, so the request belongs to that page as well.
+  const about = [...pages.values()].filter((x) => !x.p.startsWith(LOGS) && !x.p.startsWith(ADRS) && [...x.named].some((f) => changed.has(f) && !f.startsWith(folder))).map((x) => x.p)
+  const found = [...new Set([...adrs, ...direct, ...about])].filter((p) => p !== join(SESSIONS, file) && !isList(p) && !(p.startsWith(LOGS) && !p.startsWith(SESSIONS))).sort(byKind)
+  return found.slice(0, 12).map((p) => `[${pages.get(p).title.replace(/[[\]]/g, '')}](${encodeURI(relative(SESSIONS, p).replace(/\\/g, '/')).replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))})`).join(', ') || 'None found'
+}
+/** Fills in the "Links" line of session logs. With old = true it also adds the line to logs from before it existed. */
+function linkLogs(old = false) {
+  const todo = sessionLogs().map((f) => ({ f, text: read(join(SESSIONS, f)) })).filter(({ text }) => (LINKS_LINE.test(text) ? unlinked(text) : old && value(text, 'Files Modified') !== null))
+  if (!todo.length) return 0
+  const pages = pageGraph()
+  for (const x of pages.values()) x.named = named(x.p, x.text).files
+  for (const { f, text } of todo) {
+    const line = linksOf(f, text, pages)
+    const next = LINKS_LINE.test(text)
+      ? text.replace(LINKS_LINE, (_, label) => `${label} ${line}`)
+      : text.replace(/^(\**)Changes Made:/m, (m, stars) => `${stars}Links:${stars} ${line}\n${m}`)
+    write(join(SESSIONS, f), next)
+  }
+  return todo.length
+}
+
 /** A finding for a timestamp that is missing, impossible or in the future. */
 function badStamp(text) {
   if (/no clock|time not available/i.test(text)) return null
@@ -399,6 +527,7 @@ function check() {
       if (!value(text, name)) bad.push(`${f}: "${name}" is missing or empty`)
     }
     if (value(text, 'Status')?.includes('Completed / Partial')) bad.push(`${f}: choose one Status`)
+    if (unlinked(text)) bad.push(`${f}: "Links" is empty. Run "kb link"`)
   }
   report(`session logs are complete (${logs.length})`, bad)
 
@@ -415,7 +544,10 @@ function check() {
     const newest = Math.max(0, ...added.map((c) => fileTime(c.path) ?? 0))
     const later = newest ? work.filter((c) => !c.path.startsWith(rel(KB)) && fileTime(c.path) > newest + 1000).map((c) => c.path) : []
     if (later.length) notes.push(`${later.length} file(s) changed after the newest session log: ${later.slice(0, 5).join(', ')}${later.length > 5 ? ' ...' : ''}. If that was a later request, log it too.`)
-    report('old session logs are unchanged', changed.filter((c) => inSessions(c) && /[MDR]/.test(c.code) && !c.code.includes('A')).map((c) => `${c.path}: add a new log instead of editing or removing this one`))
+    // Adding or filling the "Links" line does not change what a log says.
+    const said = (text) => text.replace(/\r\n/g, '\n').replace(/^\**Links:.*\n/m, '')
+    const onlyLinks = (c) => !/[DR]/.test(c.code) && said(gitWith('show', `HEAD:./${c.path}`) ?? '') === said(read(join(ROOT, c.path)))
+    report('old session logs are unchanged', changed.filter((c) => inSessions(c) && /[MDR]/.test(c.code) && !c.code.includes('A') && !onlyLinks(c)).map((c) => `${c.path}: add a new log instead of editing or removing this one`))
   }
   const changelogs = md(LOGS).filter((f) => /Changelog\.md$/.test(f)).map((f) => read(join(LOGS, f))).join('\n')
   report('every change is in a changelog', logs.filter(({ f, text }) => !/^none\b/i.test(value(text, 'Files Modified') ?? '') && !changelogs.includes(f)).map(({ f }) => `${f}: no changelog row links to it`))
@@ -483,6 +615,10 @@ function check() {
   const unfilled = living.filter((p) => !p.startsWith(TEMPLATES) && /^> To fill:|\| To fill \||\(not filled in yet\)/m.test(prose(read(p)).join('\n')))
   if (unfilled.length) notes.push(`${unfilled.length} page(s) are not filled in yet${unfilled.length > 15 ? '' : `: ${unfilled.map((p) => basename(p, '.md') === 'README' ? basename(dirname(p)) : basename(p, '.md')).join(', ')}`}.`)
 
+  const graph = [...pageGraph().values()]
+  const loose = graph.filter((x) => !x.to.size && !x.from.size)
+  if (loose.length) notes.push([`${loose.length} of ${graph.length} page(s) are not linked with any other page, so nobody finds them by following links. Link each from a page about the same subject.${loose.some((x) => x.p.startsWith(SESSIONS)) ? ' For session logs, "kb link old" does it.' : ''}`, ...loose.slice(0, 15).map((x) => rel(x.p)), ...(loose.length > 15 ? [`... and ${loose.length - 15} more`] : [])].join('\n      '))
+
   const stale = stalePages()
   if (stale.length) notes.push([`${stale.length} page(s) are older than the work they describe. Compare each with the work, correct it, then update "Last checked".`, ...stale.slice(0, 15), ...(stale.length > 15 ? [`... and ${stale.length - 15} more`] : [])].join('\n      '))
 
@@ -525,6 +661,12 @@ const commands = {
   now: () => console.log(clock().stamp),
   where,
   why: (words) => why(words.join(' ').trim()),
+  find: (words) => find(words.join(' ').trim()),
+  links: (words) => links(words.join(' ').trim()),
+  link(words) {
+    if (words.length && words[0] !== 'old') throw new Error('Use "kb link" for new logs, or "kb link old" to add links to logs written before this existed.')
+    console.log(`Session logs linked: ${linkLogs(words[0] === 'old')}`)
+  },
   version: () => console.log(`Where Were We ${VERSION}\n${TEMPLATE_URL}`),
   log(words) {
     const topic = slug(words.join(' ')).toLowerCase()
@@ -558,6 +700,7 @@ const commands = {
     commands.adrs()
     commands.facts()
     commands.issues()
+    commands.link([])
   },
   // Setting the code instead of exiting lets every line reach a slow terminal first.
   check() {
@@ -686,13 +829,16 @@ const commands = {
 
   where             Where were we? The last requests, decisions, open items and old pages on one screen
   why path          The decisions and requests behind a file or folder
+  find words        Search the pages, and show what each result is linked with
+  links page        The pages that a page links to, and the pages that link to it
   now               Print the real timestamp
   log short-topic   Create a session log
   adr Short title   Create the next decision record
   adrs              Rebuild the ADR index
   facts             Recount the automatic facts
   issues            Recount the issue summary
-  refresh           adrs + facts + issues
+  link              Link new session logs to their decisions and pages. "link old" adds links to older logs
+  refresh           adrs + facts + issues + link
   finish            Last step of SETUP.md: delete it, and the "Setup check" line that points to it
   sync-agents       Overwrite CLAUDE.md with a copy of AGENTS.md
   check             Check everything; changes nothing
