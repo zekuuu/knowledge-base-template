@@ -4,6 +4,25 @@ All notable changes to Where Were We, the knowledge base template. The format fo
 
 Under "To update", each version says what an existing project has to do. The steps are in the `07-AI-Agents` README of every project.
 
+## [1.0.0] - 2026-12-30
+
+The first stable release. The folders, the commands and the format of the logs stay as they are until 2.0.0.
+
+### Fixed
+
+- `kb link` and `kb check` read a session log correctly when the request in it quotes a line such as `Links:` or `Reason:`. Before, the log stayed without links and nothing said so.
+- `kb adr` refuses a title without letters or digits.
+- `SETUP.md` names the right files that may still mention the template after setup.
+- The `kb-decision` skill searches with `kb find`, like the rest of the rules.
+
+### Changed
+
+- The README uses the new names of two agents: Cursor is now Grok Build, and Windsurf is now Devin Desktop. It also says that Grok Build finds the skills by itself.
+
+### To update
+
+Replace `tools/kb.mjs`, and bring in the change to the `kb-decision` skill. Nothing has to be renamed.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added
@@ -62,6 +81,7 @@ First numbered version. The template was first published on December 26, 2026, w
 
 A project made before December 27, 2026 has no `kb version`. Treat it as older than 0.1.0, and follow "Updating from the template" in this version's `Knowledge-Base/07-AI-Agents/README.md`.
 
+[1.0.0]: https://github.com/zekuuu/where-were-we/releases/tag/v1.0.0
 [0.3.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.3.0
 [0.2.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.2.0
 [0.1.0]: https://github.com/zekuuu/where-were-we/releases/tag/v0.1.0
