@@ -241,7 +241,7 @@ Only during setup, also:
 1. Run `kb refresh`, then `kb check`. At this point only "setup is finished" and the missing session log may fail. Fix anything else that setup caused. A fault the project already had, such as a broken link in an old page, is asked about in step 7.
 2. Read `AGENTS.md` once more as if you were new here. Does anything in it not fit this project? Bring it up in step 7 before you change a rule. After a change, run `kb sync-agents`.
 3. Open the vault folder in Obsidian ("Open folder as vault") and check that the pages and links open. If you cannot do this, ask the owner to do it in step 7.
-4. Search the project for `Where Were We` and for names or examples from other projects. Only this file, `tools/kb.mjs` and `07-AI-Agents/README.md` may mention the template.
+4. Search the project for `Where Were We` and for names or examples from other projects. Only this file and `tools/kb.mjs` may hold the name `Where Were We`.
 
 ## 7. Finish
 

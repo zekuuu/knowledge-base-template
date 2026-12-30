@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 
 /** The version of the template that this file came from, and where to find newer ones. */
-const VERSION = '0.3.0'
+const VERSION = '1.0.0'
 const TEMPLATE_URL = 'https://github.com/zekuuu/where-were-we'
 
 /** The line at the top of AGENTS.md and CLAUDE.md that stops work until setup is finished. */
@@ -209,8 +209,17 @@ function walk(dir) {
     return e.isDirectory() ? walk(p) : p.endsWith('.md') ? [p] : []
   })
 }
+/** Where the part after the request starts in a session log. A request can quote lines such as "Links:" or "Reason:", so those do not count. */
+const afterRequest = (text) => {
+  const asked = text.search(/^\**Prompt\/Request:/m)
+  const files = [...text.matchAll(/^\**Files Modified:/gm)].at(-1)?.index ?? -1
+  return asked >= 0 && files > asked ? files : 0
+}
 const value = (text, name) => {
-  const m = text.match(new RegExp(`^\\**${name}:\\**[ \\t]*([\\s\\S]*?)(?=\\n\\**[A-Z][A-Za-z/ ]{2,30}:|(?![\\s\\S]))`, 'm'))
+  const start = afterRequest(text)
+  const part = start && /^(Files Modified|Links|Changes Made|Reason|Testing Performed|Known Issues|Next Steps)$/.test(name) ? text.slice(start) : start ? text.slice(0, start) : text
+  const end = start && name === 'Prompt/Request' ? '' : '\\n\\**[A-Z][A-Za-z/ ]{2,30}:|'
+  const m = part.match(new RegExp(`^\\**${name}:\\**[ \\t]*([\\s\\S]*?)(?=${end}(?![\\s\\S]))`, 'm'))
   return m ? m[1].trim() : null
 }
 
@@ -460,7 +469,7 @@ function links(input) {
 
 const LINKS_LINE = /^(\**Links:\**)[ \t]*(.*)$/m
 /** True when a log has the line and nobody filled it in yet. An agent can also have copied the hint from the format. */
-const unlinked = (text) => LINKS_LINE.test(text) && /^(\(.*)?$/.test(text.match(LINKS_LINE)[2].trim())
+const unlinked = (text) => /^(\(.*)?$/.test(text.slice(afterRequest(text)).match(LINKS_LINE)?.[2].trim() ?? 'no line')
 /** The decisions and pages that a session log is about, as links. They come from what the log already says. */
 function linksOf(file, text, pages) {
   const folder = `${rel(KB)}/`
@@ -476,16 +485,18 @@ function linksOf(file, text, pages) {
 }
 /** Fills in the "Links" line of session logs. With old = true it also adds the line to logs from before it existed. */
 function linkLogs(old = false) {
-  const todo = sessionLogs().map((f) => ({ f, text: read(join(SESSIONS, f)) })).filter(({ text }) => (LINKS_LINE.test(text) ? unlinked(text) : old && value(text, 'Files Modified') !== null))
+  const todo = sessionLogs().map((f) => ({ f, text: read(join(SESSIONS, f)) })).filter(({ text }) => (LINKS_LINE.test(text.slice(afterRequest(text))) ? unlinked(text) : old && value(text, 'Files Modified') !== null))
   if (!todo.length) return 0
   const pages = pageGraph()
   for (const x of pages.values()) x.named = named(x.p, x.text).files
   for (const { f, text } of todo) {
     const line = linksOf(f, text, pages)
-    const next = LINKS_LINE.test(text)
-      ? text.replace(LINKS_LINE, (_, label) => `${label} ${line}`)
-      : text.replace(/^(\**)Changes Made:/m, (m, stars) => `${stars}Links:${stars} ${line}\n${m}`)
-    write(join(SESSIONS, f), next)
+    const start = afterRequest(text)
+    const rest = text.slice(start)
+    const next = LINKS_LINE.test(rest)
+      ? rest.replace(LINKS_LINE, (_, label) => `${label} ${line}`)
+      : rest.replace(/^(\**)Changes Made:/m, (m, stars) => `${stars}Links:${stars} ${line}\n${m}`)
+    write(join(SESSIONS, f), text.slice(0, start) + next)
   }
   return todo.length
 }
@@ -545,7 +556,11 @@ function check() {
     const later = newest ? work.filter((c) => !c.path.startsWith(rel(KB)) && fileTime(c.path) > newest + 1000).map((c) => c.path) : []
     if (later.length) notes.push(`${later.length} file(s) changed after the newest session log: ${later.slice(0, 5).join(', ')}${later.length > 5 ? ' ...' : ''}. If that was a later request, log it too.`)
     // Adding or filling the "Links" line does not change what a log says.
-    const said = (text) => text.replace(/\r\n/g, '\n').replace(/^\**Links:.*\n/m, '')
+    const said = (raw) => {
+      const text = raw.replace(/\r\n/g, '\n')
+      const start = afterRequest(text)
+      return text.slice(0, start) + text.slice(start).replace(/^\**Links:.*\n/m, '')
+    }
     const onlyLinks = (c) => !/[DR]/.test(c.code) && said(gitWith('show', `HEAD:./${c.path}`) ?? '') === said(read(join(ROOT, c.path)))
     report('old session logs are unchanged', changed.filter((c) => inSessions(c) && /[MDR]/.test(c.code) && !c.code.includes('A') && !onlyLinks(c)).map((c) => `${c.path}: add a new log instead of editing or removing this one`))
   }
@@ -678,7 +693,7 @@ const commands = {
   },
   adr(words) {
     const title = words.join(' ').trim()
-    if (!title) throw new Error('Give a title, for example: kb adr Use one shared calendar')
+    if (!slug(title)) throw new Error('Give a title, for example: kb adr Use one shared calendar')
     const num = String(Math.max(0, ...adrFiles().map((f) => +f.match(/\d+/)[0])) + 1).padStart(3, '0')
     const text = read(join(ADRS, 'ADR-Template.md')).replace('# ADR-NNN: Title', () => `# ADR-${num}: ${title}`).replace('TIMESTAMP', clock().stamp)
     create(join(ADRS, `ADR-${num}-${slug(title)}.md`), text)
