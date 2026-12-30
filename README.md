@@ -5,7 +5,7 @@
   <img alt="Pixel art. Loose stars above a campfire link up into a graph shaped like a brain. Then a gold path runs through it: Start here, Decisions, No dark mode, The reason. Around the fire sit four robots with the names and logos of Claude, Codex, Grok Build and Copilot." src="template-assets/brain.gif">
 </picture>
 
-<br>
+<br><br>
 
 <img src="template-assets/logo/logo.svg" width="96" height="96" alt="Logo: a W made of linked stars. The last star is white.">
 
