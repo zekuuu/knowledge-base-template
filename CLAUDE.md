@@ -28,7 +28,7 @@ You are working on **{{PROJECT_NAME}}**. This file is the entry point for every 
    - `08-Logs/Agent-Sessions/` is append-only: add new files, and never edit a log from an earlier request.
 1. Run `kb where`, unless its screen is already in this session. It shows the last requests, latest decisions, open items and old pages on one screen. When the owner asks "Where were we?", run it and answer from it. Then read `Knowledge-Base/00-Project-Core/Overview.md` and `Facts-Sheet.md`.
 2. Read `Knowledge-Base/07-AI-Agents/Owner-Preferences.md`. These are standing instructions and apply to every task.
-3. Read the documents for the area you are about to change. `Knowledge-Base/README.md` lists the folders this project has. Start with that folder's `README.md`. If a part you need still says `To fill` or "not filled in yet", look in the setup log for what the owner already said, and ask for the rest now. The `kb-fill-pages` skill says how. Never expand a short idea into pages on your own.
+3. Read the documents for the area you are about to change. Run `kb find <words>`: it lists the pages about a subject and what each is linked with. Then follow the links with `kb links <page>`, and open only the pages you need. `Knowledge-Base/README.md` lists the folders this project has. If a part you need still says `To fill` or "not filled in yet", look in the setup log for what the owner already said, and ask for the rest now. The `kb-fill-pages` skill says how. Never expand a short idea into pages on your own.
 4. Check `Knowledge-Base/06-Decisions/ADR-Index.md`, then open every decision that touches the task.
 5. Read the recent rows of `Knowledge-Base/08-Logs/Changelog.md` and check **both ways**:
    - Does a recent change affect what I am about to do?
@@ -71,6 +71,7 @@ Do this read-through **once per continuous session**, not before every small ste
 - Edit surgically: change the lines that changed, not the whole file.
 - Before you remove or rewrite something that looks odd or unused, run `kb why <path>`. It shows the decisions and requests behind that file. If it shows nothing, ask.
 - Say each fact in one place and link to it from everywhere else.
+- **Link every new page** from at least one page about the same subject, and link the decision behind it. Agents find context through links, and a page without one is lost. Use ordinary Markdown links with a relative path.
 - Numbers come from their one home, usually `Facts-Sheet.md`. If a document disagrees with it, the document is wrong. Never copy a count from another document and never count by eye when a command can count.
 - Write documents in plain English, even when the request is in another language. Quote the request in its original words.
 - Write each entry so that someone who never saw the conversation can act on it.
@@ -134,6 +135,7 @@ Do this for **every request that changed a file or led to a decision**, in this 
    - Quote the request, with every follow-up message that shaped the work, in order. The next reader needs to know why, not only what. Leave out secrets and personal data, and mark the place with `[removed]`.
    - One request ends when you have reported its result. Messages before that belong to the same log. A change asked for after it gets its own file, even in the same conversation and on the same topic.
    - Partly done, blocked or undone work is logged too, with that status.
+   - Leave `Links` empty and run `kb link`. It links the log to the decisions it names and the pages it touched.
    - A commit or push alone needs no log. A merge, a release or a deployment does.
    - A plain question that changes nothing needs no log. If its answer settles a decision, or an audit or review finds something the next agent needs, log it with `Files Modified: None`.
 3. **Add a changelog row** on top of `08-Logs/Changelog.md` whenever a file changed, linking the session log.
@@ -154,6 +156,7 @@ Status: Completed / Partial / Blocked / Cancelled
 Branch and commit: (where the work is, and whether it is committed)
 Prompt/Request: (the requester's own words, with follow-ups in order)
 Files Modified: (paths from the root of the repository, so that `kb why` finds them)
+Links: (filled in by `kb link`)
 Changes Made:
 Reason:
 Testing Performed: (commands and exact results, or what was not run and why)
