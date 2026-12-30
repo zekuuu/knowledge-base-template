@@ -21,9 +21,41 @@ Your agents follow the links to the context they need. You can open the same mem
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-[**Quick start: one prompt**](#quick-start) · [The linked memory](#a-linked-memory-your-agents-can-follow) · [Obsidian](#obsidian-is-optional) · [Your agents](#one-memory-for-all-your-agents) · [Where and why](#ask-where-ask-why) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
-
 </div>
+
+## Quick start
+
+**Open your project in your AI agent, new or existing, and paste this:**
+
+```text
+Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, and keep my files.
+```
+
+There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell. [See what happens next](#what-happens-during-setup).
+
+- **You need** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Grok Build. Obsidian is [optional](#obsidian-is-optional).
+- **Keep the repository private,** because the logs quote your prompts word for word.
+
+<details>
+<summary><b>I'd rather start from a new GitHub repository</b></summary>
+
+[Create a repository from this template](https://github.com/new?template_name=where-were-we&template_owner=zekuuu) and choose **Private**, or use a terminal:
+
+```sh
+gh repo create my-project --template zekuuu/where-were-we --private --clone
+```
+
+Then open it in your agent and say:
+
+```text
+Read SETUP.md and do it from start to end.
+```
+
+</details>
+
+---
+
+**More:** [The linked memory](#a-linked-memory-your-agents-can-follow) · [Obsidian](#obsidian-is-optional) · [Your agents](#one-memory-for-all-your-agents) · [Where and why](#ask-where-ask-why) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
 <picture>
   <source media="(max-width: 640px)" srcset="template-assets/compare-narrow.png">
@@ -192,40 +224,9 @@ Monday, December 14, 2026 — 10:20 PHT, Claude Code
 
 That empty `theme()` call is the kind of odd-looking line that the next agent deletes.
 
-## Quick start
+## What happens during setup
 
-Open your project in your AI agent, new or existing, and paste this:
-
-```text
-Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, and keep my files.
-```
-
-There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell.
-
-**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Grok Build. You do not need Obsidian, but it [has its advantages](#obsidian-is-optional).
-
-**Keep the repository private,** because the logs quote your prompts word for word.
-
-<details>
-<summary><b>I'd rather start from a new GitHub repository</b></summary>
-
-[Create a repository from this template](https://github.com/new?template_name=where-were-we&template_owner=zekuuu) and choose **Private**, or use a terminal:
-
-```sh
-gh repo create my-project --template zekuuu/where-were-we --private --clone
-```
-
-Then open it in your agent and say:
-
-```text
-Read SETUP.md and do it from start to end.
-```
-
-</details>
-
-### What happens next
-
-Setup takes one message and a few taps.
+You paste [the prompt](#quick-start), then setup takes one message and a few taps.
 
 ```mermaid
 %%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#283257', 'primaryTextColor': '#ffffff', 'primaryBorderColor': '#7f8bbd', 'lineColor': '#7f8bbd', 'edgeLabelBackground': '#283257', 'tertiaryTextColor': '#ffffff'}}}%%
@@ -504,6 +505,8 @@ Yes, by hand. You lose the checks, counts and reminders. `SETUP.md` has a sectio
 No. The `kb` tool works on your files only and makes no network requests. What your AI agent sends is up to that agent.
 
 </details>
+
+**Ready to try it?** [Copy the prompt](#quick-start) and paste it into your agent.
 
 ## Change the template
 
