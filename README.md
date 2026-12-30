@@ -1,15 +1,19 @@
 <div align="center">
 
-<img alt="A pixel art game menu with two choices, New chat and Continue. Continue is selected. Four robots with terminal screens for heads, named Claude Code, Codex, Cursor and Copilot, share one campfire." src="template-assets/banner.png">
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="template-assets/brain.png">
+  <img alt="Pixel art. Loose stars above a campfire link up into a graph shaped like a brain. Then a gold path runs through it: Start here, Decisions, No dark mode, The reason. Around the fire sit four robots with the logos of Claude, Codex, Cursor and Copilot." src="template-assets/brain.gif">
+</picture>
 
 # Where Were We
 
 ### Your AI agents have memory. Your project doesn't.
 
-Claude Code keeps its own notes. Codex keeps its own. Neither can tell the other why you dropped dark mode.<br>
-<b>Where Were We</b> is a knowledge base template that gives your repo one memory for all your AI agents.<br>
-Claude Code, Codex, Cursor, Copilot: they all read what was decided, and write down what they did.<br>
-You can read it all too, in Obsidian or on GitHub.
+Claude Code remembers in one place. Codex remembers in another. Neither can tell the other why you dropped dark mode.<br>
+<b>Where Were We</b> gives your repo one memory for all of them: an Obsidian vault of linked pages.<br>
+Your agents follow the links to the context they need. You can open the same memory and see it as a graph.
+
+<img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> Claude Code &nbsp;&nbsp; <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> Codex &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> Cursor &nbsp;&nbsp; <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> GitHub Copilot &nbsp;&nbsp; <img src="template-assets/logos/obsidian.svg" width="20" height="20" alt=""> Obsidian, optional
 
 [![Release](https://img.shields.io/github/v/release/zekuuu/where-were-we?include_prereleases&label=release&color=0F766E)](https://github.com/zekuuu/where-were-we/releases)
 [![License: MIT-0](https://img.shields.io/badge/license-MIT--0-blue)](LICENSE)
@@ -17,7 +21,7 @@ You can read it all too, in Obsidian or on GitHub.
 [![Dependencies: none](https://img.shields.io/badge/dependencies-none-2ea44f)](Knowledge-Base/07-AI-Agents/tools/kb.mjs)
 [![Obsidian vault](https://img.shields.io/badge/Obsidian-vault-7C3AED?logo=obsidian&logoColor=white)](https://obsidian.md)
 
-[**Quick start: one prompt**](#quick-start) · [Works with your agents](#one-memory-for-all-your-agents) · [Where and why](#ask-where-ask-why) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
+[**Quick start: one prompt**](#quick-start) · [The linked memory](#a-linked-memory-your-agents-can-follow) · [Obsidian](#obsidian-is-optional) · [Your agents](#one-memory-for-all-your-agents) · [Where and why](#ask-where-ask-why) · [What you get](#what-you-get) · [The kb tool](#the-kb-tool) · [Questions](#questions) · [Changelog](CHANGELOG.md)
 
 </div>
 
@@ -48,6 +52,7 @@ You are not bad at prompting. The reasons were never written down where the next
 | An old decision gets undone by accident | Decisions have a record with the reason, and the agent checks it before it touches anything |
 | "Why did we do it this way?" | The agent logs every change, with your request in your own words |
 | "I already told you, no dark mode" | Say a preference once. It is written down and applies from then on |
+| The agent searches the whole repo for context | It finds one page, and the links lead to the rest |
 | You reread old chats to find where you stopped | `kb where` shows it on one screen |
 | The docs were true in March | `kb check` lists pages older than the code they describe, and finds missing logs and broken links |
 
@@ -57,6 +62,55 @@ You are not bad at prompting. The reasons were never written down where the next
 - **Freelancers and small teams**, where the next person, or the next agent, has to pick up without a call.
 - **Students** with a thesis or capstone, who have to explain every decision to a panel.
 - **Anyone who runs work with AI agents**, also when it is not code: a shop, a service, research, content.
+
+## A linked memory your agents can follow
+
+A decision links to the page it changed. A log links to the decision behind it. So one page is enough to find the others, for you and for your agent.
+
+You ask for a settings page. Before it starts, your agent looks up what the project already knows. This is real output from an invented to-do app:
+
+```text
+$ kb find dark mode
+"dark mode": 9 page(s)
+
+ADR-004 No dark mode
+  To-Do-App-Knowledge-Base/06-Decisions/ADR-004-No-dark-mode.md
+  "One light theme. Dark mode doubled the design work and two people used it."
+  Linked with: Theme | 2026-12-13 Icon set | 2026-12-01 Button states | 2026-10-23 New colors | 2026-10-04 Drop dark mode
+
+2026-10-04 Drop dark mode
+  To-Do-App-Knowledge-Base/08-Logs/Agent-Sessions/2026-10-04-drop-dark-mode.md
+  "Task: Drop dark mode"
+  Linked with: ADR-004 No dark mode | Theme
+...
+```
+
+The decision, the reason, the design page it changed and the day you asked for it, without opening every file. That project's memory holds about 11,000 words, and the full answer is 140.
+
+- **`kb find`** lists the pages about a subject, with what each one is linked to. **`kb links`** shows every page that a page links to, and every page that links back.
+- **The links get made.** `kb link` connects each new log to the decisions it names and the pages it changed, and `kb check` fails when a new log has no links. It also lists pages that nothing links to.
+- **They are ordinary Markdown links,** so they work in Obsidian, on GitHub and in any editor.
+
+Agents don't look at the graph picture. They read the links in the files, and Obsidian draws its graph from those same links.
+
+## Obsidian is optional
+
+Your agents never need it, and you can read every page on GitHub or in an editor. With [Obsidian](https://obsidian.md) installed, which is free, you also get this:
+
+<img alt="The graph view in Obsidian. Dots in different colors, one for each page, joined by lines. The decision ADR-004 No dark mode is highlighted, with purple lines to the seven pages it is linked with." src="template-assets/obsidian-graph.png" width="820">
+
+<sub>A real screenshot of the same invented to-do app. Pointing at a decision lights up everything it is linked with.</sub>
+
+| With Obsidian you can | How |
+|---|---|
+| See your whole project at once | Open the graph view. The colors for each folder are already set up |
+| Spot what was forgotten | A dot with no lines is a page that nothing links to |
+| See what a decision touched | Open it and look at its backlinks |
+| Read and correct what your agents wrote | It is a normal page, so edit it like one |
+| Jump to any page | Press `Ctrl+O` or `Cmd+O` and type a few letters of its name |
+| Rename a page without breaking links | Obsidian updates the links to it |
+
+To start, choose **Open folder as vault** and pick your `<Project>-Knowledge-Base` folder. There are no plugins to install. If you want your agent to use Obsidian itself, there is an official [command line tool](https://obsidian.md/help/cli) and a set of [agent skills](https://github.com/obsidianmd/obsidian-skills). This template needs neither.
 
 ## One memory for all your agents
 
@@ -78,9 +132,11 @@ flowchart LR
 
 | Agent | Reads the rules | Uses the skills | Automatic reminders |
 |---|---|---|---|
-| **Claude Code** | By itself | By itself | Yes |
-| **GitHub Copilot** | By itself | By itself | No |
-| **Codex, Cursor, Windsurf, Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
+| <img src="template-assets/logos/claude-code.svg" width="20" height="20" alt=""> **Claude Code** | By itself | By itself | Yes |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/copilot-dark.svg"><img src="template-assets/logos/copilot-light.svg" width="20" height="20" alt=""></picture> **GitHub Copilot** | By itself | By itself | No |
+| <img src="template-assets/logos/codex.svg" width="20" height="20" alt=""> **Codex** | By itself | When the rules say so | No |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="template-assets/logos/cursor-dark.svg"><img src="template-assets/logos/cursor-light.svg" width="20" height="20" alt=""></picture> **Cursor** | By itself | When the rules say so | No |
+| **Windsurf, Jules, Zed, Amp, opencode** and others that read [AGENTS.md](https://agents.md) | By itself | When the rules say so | No |
 | **Gemini CLI** | After [one setting](https://geminicli.com/docs/cli/gemini-md/) | When the rules say so | No |
 | **Any other agent** that can open your files | Say "Read AGENTS.md first" | When the rules say so | No |
 
@@ -146,7 +202,7 @@ Set up https://github.com/zekuuu/where-were-we here by following its SETUP.md, a
 
 There is nothing to download first, and an empty folder is fine. Your agent gets the template, reads the files you already have, and asks what the project is if it can't tell.
 
-**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Cursor. [Obsidian](https://obsidian.md) is optional, because the pages are plain Markdown.
+**Your computer needs** [Git](https://git-scm.com), [Node.js](https://nodejs.org) 20 or newer, and an agent that can run commands, such as Claude Code, Codex or Cursor. You do not need Obsidian, but it [has its advantages](#obsidian-is-optional).
 
 **Keep the repository private,** because the logs quote your prompts word for word.
 
@@ -300,6 +356,9 @@ node My-Project-Knowledge-Base/07-AI-Agents/tools/kb.mjs check
 |---|---|
 | `kb where` | The last requests, decisions, open items and outdated pages |
 | `kb why path` | The decisions and requests behind a file or folder |
+| `kb find words` | The pages about a subject, and what each is linked with |
+| `kb links page` | What a page links to, and what links back |
+| `kb link` | Link new logs to their decisions and pages |
 | `kb now` | The real date and time, for logs |
 | `kb log short-topic` | A new session log |
 | `kb adr Short title` | A new decision record |
@@ -340,7 +399,7 @@ It does, and you can keep it on. It solves a different problem:
 - [Claude Code](https://code.claude.com/docs/en/memory) and [Codex](https://learn.chatgpt.com/docs/customization/memories) keep their memory on your computer, each for itself. Codex's is off until you turn it on.
 - [Copilot](https://docs.github.com/en/copilot/concepts/agents/copilot-memory) keeps facts about a repository for Copilot, and deletes a fact that goes unused for 28 days.
 
-Those are notes an agent took for itself. This is the project's own record: what you asked for in your words, what was decided and why, and what is still open. It is in Git, so you can read it, review it and correct it, and every agent gets the same one. Codex's documentation gives the same advice: keep required guidance in `AGENTS.md` or in documentation in the repo.
+Those are for the agent itself. This is the project's own record: what you asked for in your words, what was decided and why, and what is still open. It is in Git, so you can read it, review it and correct it, and every agent gets the same one. Codex's documentation gives the same advice: keep required guidance in `AGENTS.md` or in documentation in the repo.
 
 If you use one agent on one computer and never come back to old work, its own memory may be enough.
 
@@ -352,6 +411,13 @@ If you use one agent on one computer and never come back to old work, its own me
 [claude-mem](https://github.com/thedotmack/claude-mem) and [agentmemory](https://github.com/rohitg00/agentmemory) record sessions by themselves and let agents search them, through a service that runs on your computer. [Beads](https://github.com/gastownhall/beads) is an issue tracker for agents, with a database. They are good at recall and at large amounts of work.
 
 This is only Markdown and one script. Nothing runs in the background, there is no database, and a person can read all of it. It records less, on purpose: requests, decisions and reasons, not every step. You can use both.
+
+</details>
+
+<details>
+<summary><b>Do I need Obsidian? Do my agents?</b></summary>
+
+No, neither of you. The memory is a folder of Markdown files with ordinary links. Obsidian is a good way for a person to look at it, and [this is what it adds](#obsidian-is-optional).
 
 </details>
 
@@ -379,9 +445,9 @@ That is a fair warning, and nobody has measured this template that way. What it 
 </details>
 
 <details>
-<summary><b>Won't the notes go out of date?</b></summary>
+<summary><b>Won't it go out of date?</b></summary>
 
-Some will, so the tool looks for it. When a page names a file, and that file changed more than a day after the page was last checked, `kb where` and `kb check` list the page. They can't tell whether the page is wrong, and they can't see files that no page names.
+Some pages will, so the tool looks for them. When a page names a file, and that file changed more than a day after the page was last checked, `kb where` and `kb check` list the page. They can't tell whether the page is wrong, and they can't see files that no page names.
 
 </details>
 
@@ -450,12 +516,14 @@ Found a problem, or have an idea? [Open an issue](https://github.com/zekuuu/wher
 - **Leave the markers.** Setup fills in `{{PROJECT_NAME}}`, `{{OWNER}}` and `{{NOW}}`.
 - **Link to optional folders from tables only**, through `optional-folders/`. Setup corrects those links, and removes the rows of folders that were not added.
 - **Defaults** are in `Knowledge-Base/07-AI-Agents/kb.config.json` and `Owner-Preferences.md`.
-- **Pictures** in this README come from `template-assets/source.html`. Setup deletes that folder from projects.
+- **Pictures** in this README are in `template-assets/`. The comparison, the `kb check` picture and the preview picture come from its `source.html`. The brain is drawn from the links of the invented to-do app, and so is the Obsidian screenshot. Setup deletes that folder from projects.
 - **For a release,** change `VERSION` in `kb.mjs`, add its entry to `CHANGELOG.md`, and tag the commit `vX.Y.Z`. In a copy of your own, change `TEMPLATE_URL` in `kb.mjs` too.
 
 ## License
 
 [MIT No Attribution](LICENSE). Use it for anything, public or private, with no credit needed. Setup deletes this license, and your project gets its own.
+
+The names and logos of Claude, Codex, Cursor, GitHub Copilot and Obsidian belong to their owners. They show what this works with. This project is not affiliated with or endorsed by them.
 
 <div align="center">
 <br>
