@@ -19,6 +19,16 @@ Settings are in [`../kb.config.json`](../kb.config.json):
 
 An old page is a sign, not proof. Compare it with the work before you change it, and update the date even when the page was still right.
 
+## Finding context through links
+
+- **`kb find <words>`** searches the pages. It shows the best five, the line that fits, and what each page is linked with.
+- **`kb links <page>`** shows the pages that a page links to and the pages that link to it. Give a path, a file name, a title or the number of a decision.
+- **`kb link`** fills in the `Links` line of new session logs: the decisions the log names, the pages it changed, and the pages that name a file it changed. `kb refresh` runs it too.
+- **`kb link old`** adds that line to logs from before version 0.3.0. It changes nothing else in them.
+- **`kb check`** lists pages that no other page is linked with.
+
+These are the same links that Obsidian draws in its graph view, and they work without Obsidian.
+
 ## Reminders in Claude Code
 
 `.claude/settings.json` runs this tool when a session starts, to show the agent the screen of `kb where`, and twice for each request. When a request arrives, it gives the agent the real time. When the agent is about to finish, it checks whether files changed since the request without a new session log and, if so, sends the agent back once to write it. This needs a Git repository. Other agents do not run these reminders, but `kb check` finds a missing log for any uncommitted change.

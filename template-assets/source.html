@@ -1,9 +1,9 @@
 <!doctype html>
 <!--
   Source of the pictures in README.md. Setup deletes this folder from a project.
-  Open in a browser with ?view=banner, compare, check or social. Add &narrow=1 for the phone version of compare.
+  Open in a browser with ?view=compare, check or social. Add &narrow=1 for the phone version of compare.
   Take the picture of the #shot element at double size, and of the social one at normal size.
-  The scenes are small pixel pictures: campfire.png, banner-scene.png, alone.png and together.png.
+  The scenes are small pixel pictures: campfire.png, alone.png and together.png.
 -->
 <html lang="en">
 <meta charset="utf-8">
@@ -15,15 +15,6 @@
   body { color: var(--text); font: 400 28px/1.18 'Jersey 10', sans-serif; }
   #shot { width: 1200px; }
   section[data-view] { display: none; }
-
-  .banner { display: block !important; position: relative; width: 1280px; height: 420px; background: url(banner-scene.png) 0 0 / 100% 100%; image-rendering: pixelated; white-space: nowrap; }
-  .banner > * { position: absolute; line-height: 1; }
-  .banner .new { left: 104px; top: 60px; font-size: 62px; color: var(--edge); }
-  .banner .continue { left: 104px; top: 122px; font-size: 78px; }
-  .banner .save { left: 106px; top: 202px; font-size: 42px; color: var(--soft); }
-  .banner svg { left: 56px; top: 138px; }
-  .banner footer { left: 56px; bottom: 34px; font-size: 52px; }
-  .banner .name { font-size: 38px; transform: translateX(-50%); }
 
   .compare { display: grid !important; grid-template-columns: 1fr 1fr; gap: 24px; }
   .narrow .compare { grid-template-columns: 1fr; }
@@ -58,17 +49,6 @@
   .social footer { left: 56px; bottom: 30px; }
 </style>
 <div id="shot">
-  <section data-view="banner">
-    <div class="new">New chat</div>
-    <div class="continue">Continue</div>
-    <div class="save">Day 214. No dark mode.</div>
-    <svg width="32" height="48" viewBox="0 0 8 12" shape-rendering="crispEdges" fill="#ffd34d"><path d="M0 0h2v2h2v2h2v4h-2v2h-2v2h-2z"/></svg>
-    <footer>One memory for all</footer>
-    <div class="name" style="left: 574px; top: 206px; color: #f0a080">Claude Code</div>
-    <div class="name" style="left: 724px; top: 166px; color: #ffffff">Codex</div>
-    <div class="name" style="left: 1034px; top: 166px; color: #8fa9f0">Cursor</div>
-    <div class="name" style="left: 1184px; top: 206px; color: #c09af5">Copilot</div>
-  </section>
   <section data-view="compare">
     <div class="panel bad">
       <div class="scene"><h2>Without it</h2><p>Tuesday, new session</p></div>
@@ -134,7 +114,7 @@ NOTE  25 page(s) are not filled in yet.
   const shot = document.getElementById('shot')
   if (q.has('narrow')) shot.classList.add('narrow')
   if (view === 'check') shot.style.width = '940px'
-  if (view === 'social' || view === 'banner') shot.style.width = '1280px'
+  if (view === 'social') shot.style.width = '1280px'
   const section = document.querySelector(`[data-view=${view}]`)
   section.classList.add(view === 'check' ? 'terminal' : view)
   if (view === 'check') {
