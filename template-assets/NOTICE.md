@@ -1,6 +1,6 @@
 # Publication materials
 
-Copyright © 2026 Zean Kurt Balboa. All rights reserved for his original work in this folder.
+Copyright © 2026-2027 Zean Kurt Balboa. All rights reserved for his original work in this folder.
 
 The template’s MIT-0 license excludes this folder. Please get written permission from Zean Kurt Balboa before copying, adapting, redistributing or republishing his materials, except where applicable law or the hosting platform’s terms already allow it.
 
